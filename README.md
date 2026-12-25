@@ -18,7 +18,7 @@
 
 ## 2. Results Snapshot: Our Best Runs vs Leaderboard Benchmarks
 
-| Route / Submission | Kaggle Ref | Public LB (125 mols) | **Private LB (275 mols)** | Shakeup | Δ vs `0.532` (`0.370`) | Plain-English Summary |
+| Route / Submission | Kaggle Ref | Public LB (~125 mols) | **Private LB (~275 mols)** | Shakeup | Δ vs `0.532` (`0.370`) | Plain-English Summary |
 |---|---|---:|---:|---:|---:|---|
 | **Best Independent Pipeline (`S21 v2`)** | `59458787` | `0.508` | **`0.403`** | `-0.105` | **`+0.033`** | *Unselected (`#84–#88`, Top `1.2%` High Silver!)* — Independent `S20a + 2×S20-XPhys-Fwd384`, zero-NIST, NOT anchored to `0.532` |
 | **Strong Downstream Override (`S33b`)** | `59564096` | `0.508` | **`0.395`** | `-0.113` | **`+0.025`** | *Unselected (`#148–#153` Silver)* — Standalone `D2 + DNX` adaptive Rank-1 override on `0.531` |

@@ -473,9 +473,9 @@ def make_fig5():
     cards = [
         ("P1 (Dec 2-3)", "Baselines ->\nDreaMS + FRNet\nPub 0.524\nPriv 0.382", "#F1F5F9", "#475569"),
         ("P2 (Dec 4-5)", "FLARE + KEEP1\nSafe Residual\nS12b: 0.526\nPriv 0.382", "#EFF6FF", "#2563EB"),
-        ("P3 (Dec 5-6)", "FIORA Detour\nPub fell -> 0.503\nKilled FIORA +\nBuilt 5 Gates", "#FEF2F2", "#DC2626"),
+        ("P3 (Dec 5-6)", "FIORA Detour\nPub fell -> 0.494\nKilled FIORA +\nBuilt 5 Gates", "#FEF2F2", "#DC2626"),
         ("P4 (Dec 6)", "Independent Peak\nS19-H1P + Fwd384\nS21 v2: 0.508\nPriv 0.403!", "#ECFDF5", "#059669"),
-        ("P5 (Dec 7-10)", "FORK A: 0.531\nS33b: 0.395\nV12/V14 built\n(Locked 0.370)", "#FEFCE8", "#CA8A04"),
+        ("P5 (Dec 7-10)", "FORK A: 0.531\nS33b: 0.395\nV12/V14 built\n0.531: 0.367-0.376", "#FEFCE8", "#CA8A04"),
         ("P6 (Dec 12-13)", "S54 BioNP 37->25\n+S55/S56-v2\nT2: 0.525\nPriv 0.393!", "#F5F3FF", "#7C3AED"),
         ("P7 (Dec 14)", "FORK B: Pure 0.532\n3P+L3A+L2+R2Sw\nP3: 0.537\nPriv 0.382", "#FFF7ED", "#EA580C"),
     ]
