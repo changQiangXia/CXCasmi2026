@@ -1,0 +1,146 @@
+{
+ "tag": "s55_w2_p3_safeplus",
+ "w38": 1.0,
+ "tau": 0.8,
+ "bm": 0.5,
+ "mm": 0.15,
+ "cap": 0.16,
+ "allow_nov_r1": true,
+ "l3a": true,
+ "l3a_ppm": 9.5,
+ "l2": true,
+ "l3b": false,
+ "mt8": true,
+ "rerun": false,
+ "session_h": 0.711,
+ "molecules": 400,
+ "prod": {
+  "ret": {
+   "bionp_n": 547478,
+   "elig": 400,
+   "n_scored": 399,
+   "n_novel_total": 8302,
+   "med_off": {
+    "pos_only": -2.3066043076086067,
+    "neg_only": 0.0,
+    "dual": -1.693789901147383
+   }
+  },
+  "models": {
+   "v12": {
+    "status": "ok",
+    "n": 399,
+    "s": 204.32,
+    "hit": false
+   },
+   "v14": {
+    "n_seeds": 1,
+    "req": 1,
+    "n": 399,
+    "s": 142.7
+   },
+   "s56": {
+    "n_seeds": 2,
+    "req": 2,
+    "n": 399,
+    "s": 199.48
+   }
+  },
+  "prio_lo": 388,
+  "prio_hi": 12,
+  "pref_l3a": 0,
+  "pref_l3b": 0,
+  "cal_ok": {
+   "pos_only": true,
+   "neg_only": false,
+   "dual": true
+  },
+  "med_off": {
+   "pos_only": -2.3065935881170354,
+   "neg_only": 0.0,
+   "dual": -1.6937813785306326
+  },
+  "n_elig": 399,
+  "n_complete": 399,
+  "n_changed": 391,
+  "n_top5_chg": 391,
+  "n_nov_in": 8302,
+  "n_ik_dedup": 0,
+  "n_mt8_chg": 204,
+  "n_r2_sw": 4,
+  "r1_moved": 64,
+  "r1_nov": 64,
+  "lanes": {
+   "L1_self3p": 64
+  },
+  "r1_proposed": 154,
+  "r1_cap": 64,
+  "n_fallback": 0,
+  "n_err": 0
+ },
+ "commit_selftest_lo": {
+  "ret": {
+   "bionp_n": 547478,
+   "elig": 12,
+   "n_scored": 12,
+   "n_novel_total": 136,
+   "med_off": {
+    "pos_only": -2.3066043076086067,
+    "neg_only": 0.0,
+    "dual": -1.693789901147383
+   }
+  },
+  "models": {
+   "v12": {
+    "status": "ok",
+    "n": 12,
+    "s": 12.49,
+    "hit": false
+   },
+   "v14": {
+    "n_seeds": 1,
+    "req": 1,
+    "n": 12,
+    "s": 8.5
+   },
+   "s56": {
+    "n_seeds": 2,
+    "req": 2,
+    "n": 12,
+    "s": 15.01
+   }
+  },
+  "prio_lo": 12,
+  "prio_hi": 0,
+  "pref_l3a": 0,
+  "pref_l3b": 0,
+  "cal_ok": {
+   "pos_only": true,
+   "neg_only": false,
+   "dual": true
+  },
+  "med_off": {
+   "pos_only": -2.3065935881170354,
+   "neg_only": 0.0,
+   "dual": -1.6937813785306326
+  },
+  "n_elig": 12,
+  "n_complete": 12,
+  "n_changed": 4,
+  "n_top5_chg": 4,
+  "n_nov_in": 0,
+  "n_ik_dedup": 0,
+  "n_mt8_chg": 1,
+  "n_r2_sw": 3,
+  "r1_moved": 1,
+  "r1_nov": 0,
+  "lanes": {
+   "L1_self3p": 1
+  },
+  "r1_proposed": 5,
+  "r1_cap": 1,
+  "n_fallback": 0,
+  "n_err": 0
+ },
+ "elapsed_s": 680.9
+}

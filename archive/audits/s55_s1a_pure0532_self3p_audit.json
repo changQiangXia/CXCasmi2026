@@ -1,0 +1,108 @@
+{
+ "tag": "s55_s1a_pure0532_self3p",
+ "mode": "pure_r1_only",
+ "w_log": 0.45,
+ "lm_thr": 0.75,
+ "enable_r1": true,
+ "neon17_export_mols": 0,
+ "rerun": false,
+ "session_h": 0.748,
+ "molecules": 400,
+ "prod": {
+  "ret": {
+   "bionp_n": 547478,
+   "elig": 388,
+   "n_scored": 387,
+   "n_novel_total": 8302,
+   "med_off": {
+    "pos_only": -2.3066043076086067,
+    "neg_only": 0.0,
+    "dual": -1.693789901147383
+   }
+  },
+  "models": {
+   "v12": {
+    "status": "ok",
+    "n": 387,
+    "s": 195.59,
+    "hit": false
+   },
+   "v14": {
+    "n_seeds": 1,
+    "req": 1,
+    "n": 387,
+    "s": 135.14
+   },
+   "s56": {
+    "n_seeds": 2,
+    "req": 2,
+    "n": 387,
+    "s": 193.65
+   }
+  },
+  "n_elig": 387,
+  "n_complete": 387,
+  "n_s0_used": 0,
+  "n_changed": 387,
+  "n_top5_chg": 387,
+  "n_nov_in": 8302,
+  "n_ik_dedup": 0,
+  "r1_moved": 40,
+  "r1_self3p": 40,
+  "r1_rej": 0,
+  "r1_nov": 40,
+  "r1_proposed": 170,
+  "r1_cap": 40,
+  "n_fallback": 0,
+  "n_err": 0
+ },
+ "commit_selftest": {
+  "ret": {
+   "bionp_n": 547478,
+   "elig": 12,
+   "n_scored": 12,
+   "n_novel_total": 136,
+   "med_off": {
+    "pos_only": -2.3066043076086067,
+    "neg_only": 0.0,
+    "dual": -1.693789901147383
+   }
+  },
+  "models": {
+   "v12": {
+    "status": "ok",
+    "n": 12,
+    "s": 12.38,
+    "hit": false
+   },
+   "v14": {
+    "n_seeds": 1,
+    "req": 1,
+    "n": 12,
+    "s": 8.57
+   },
+   "s56": {
+    "n_seeds": 2,
+    "req": 2,
+    "n": 12,
+    "s": 15.09
+   }
+  },
+  "n_elig": 12,
+  "n_complete": 12,
+  "n_s0_used": 0,
+  "n_changed": 1,
+  "n_top5_chg": 1,
+  "n_nov_in": 0,
+  "n_ik_dedup": 0,
+  "r1_moved": 1,
+  "r1_self3p": 1,
+  "r1_rej": 0,
+  "r1_nov": 0,
+  "r1_proposed": 5,
+  "r1_cap": 1,
+  "n_fallback": 0,
+  "n_err": 0
+ },
+ "elapsed_s": 670.2
+}

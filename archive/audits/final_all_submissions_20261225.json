@@ -1,0 +1,502 @@
+[
+  {
+    "ref": 59873884,
+    "date": "2026-12-14 15:09:01.227000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.537,
+    "private": 0.382,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave2 Slot5 P3-SafePlus v3: Pure0532 + w38=1.0 + L3A(9.5) + L2-V11 + L3B=OFF + NegAcid + MT8 + cdx-5fixes + R2-Swap (0-leak)"
+  },
+  {
+    "ref": 59871117,
+    "date": "2026-12-14 14:05:46.863000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.537,
+    "private": 0.381,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave2 Slot4 P2-TightFull: Pure0532 + w38=1.0 + L3A(9.5) + L2-V11 + L3B-All5 + NegAcid + MT8 (tau0.75 bm0.90 cap14%)"
+  },
+  {
+    "ref": 59871114,
+    "date": "2026-12-14 14:05:43.500000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.537,
+    "private": 0.381,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave2 Slot3 P4-Full: Pure0532 + w38=1.0 + L3A(9.5) + L2-V11 + L3B-All5 + NegAcid + MT8 (tau0.80 bm0.50 cap16%)"
+  },
+  {
+    "ref": 59864509,
+    "date": "2026-12-14 11:39:35.673000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.532,
+    "private": 0.383,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave1 Sub2 (Clean2): Exact Pure 0.532 + Relaxed Self3P R1 (tau0.80 bm0.50 mm0.15 cap14%, R2-25 untouched, 0 err)"
+  },
+  {
+    "ref": 59862645,
+    "date": "2026-12-14 10:56:59.610000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.532,
+    "private": 0.377,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave1 Sub1 (1A): Exact Pure 0.532 + Purified 529 Self3P R1 (tau0.75 bm0.90 mm0.15 cap10%, R2-25 untouched, 0 err)"
+  },
+  {
+    "ref": 59833214,
+    "date": "2026-12-13 23:41:53.510000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.529,
+    "private": 0.389,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Slot 5 S54-T2B v1: Exact 0.532 + BioNP 37to25 8-Judge (+S55 +S56-v2 Full) + Zero-ICEBERG Self3P Anti-ICE R1 (cap10%, 0 err)"
+  },
+  {
+    "ref": 59830977,
+    "date": "2026-12-13 22:30:43.390000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.525,
+    "private": 0.393,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Slot 4 S54-T2 v1: Exact 0.532 + BioNP 37to25 8-Judge (+S55-DreaMS-FT +S56-v2 Full) + 4-Paradigm R1 Consensus (cap12%, 0 err)"
+  },
+  {
+    "ref": 59828639,
+    "date": "2026-12-13 21:12:15.930000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.523,
+    "private": 0.392,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Slot 3 S54-T1A v1: Exact 0.532 + BioNP 37to25 6-Judge + 3-Tricks R2-25 + 3-Paradigm R1 Consensus (cap12%, 0 err)"
+  },
+  {
+    "ref": 59827261,
+    "date": "2026-12-13 20:22:52.823000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.523,
+    "private": 0.38,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Slot 2 S54-T0B v1: Exact 0.532 + KEEP1 3-Tricks BioNP 37to25 6-Judge (399/400 all 6 judges ok, 0 err)"
+  },
+  {
+    "ref": 59826785,
+    "date": "2026-12-13 20:04:35.887000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.504,
+    "private": 0.364,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Slot 1 S54-T0 v1: Exact 0.532 + S38+S39 WholeDB G1-only KEEP1 Probe (commit 100% GREEN)"
+  },
+  {
+    "ref": 59770553,
+    "date": "2026-12-12 19:46:35.320000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.483,
+    "private": 0.361,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S52g v1 scoring: confidence-adaptive fold-ensemble strict gate, OOF 5/5 folds"
+  },
+  {
+    "ref": 59768328,
+    "date": "2026-12-12 18:44:27.500000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.483,
+    "private": 0.361,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S52e v2 scoring: 4-seed x 5-fold dual-MetFrag strict gate ensemble"
+  },
+  {
+    "ref": 59768320,
+    "date": "2026-12-12 18:44:18.327000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.465,
+    "private": 0.355,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S52c v1 scoring: exact 0.532 whole-DB margin-0.8 fail-safe"
+  },
+  {
+    "ref": 59762773,
+    "date": "2026-12-12 16:09:26.650000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.452,
+    "private": 0.352,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S52b v8: exact 0.532 + whole-DB physics listwise Rank-1 gate + cross-process fail-safe, remote Commit COMPLETE"
+  },
+  {
+    "ref": 59741605,
+    "date": "2026-12-12 08:14:04.997000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.532,
+    "private": 0.37,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "CASMI exact-control v1 scoring: Cosmorin 0.532 byte-identical control"
+  },
+  {
+    "ref": 59660587,
+    "date": "2026-12-10 15:53:21.870000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.531,
+    "private": 0.376,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S37a S5_LOCKED: Pure0531 + 2xV12-XL + 1xV14-D3 + 8M Unified Pure-Physics C1 (CF+FLG+ArmA+ArmB)"
+  },
+  {
+    "ref": 59623339,
+    "date": "2026-12-09 23:12:46.463000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.531,
+    "private": 0.37,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S35b v3: sanpier 0.531 + S28b D6 + 2xS35-V12-XL-Full (w=0.50 e160 + c2a 5/5 cap=15, zero-NIST)"
+  },
+  {
+    "ref": 59623338,
+    "date": "2026-12-09 23:12:36.543000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.531,
+    "private": 0.367,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S35a v3: Pure sanpier 0.531 + 2xS35-V12-XL-Full (w=0.50 e160 + c2a 5/5 cap=15, zero-NIST)"
+  },
+  {
+    "ref": 59598956,
+    "date": "2026-12-09 11:35:10.937000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.531,
+    "private": 0.368,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S34b-PureS28b-PoolRescue-A v2: byte-identical S28b 0.531 + v2_pool u LOTUS Pool Rescue (max1+tailK1+m1.20, ICE+GL vetoed, R1 locked, T4 Commit Smoke 100% GREEN)"
+  },
+  {
+    "ref": 59564098,
+    "date": "2026-12-08 20:00:29.173000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.516,
+    "private": 0.386,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S32b-Pure0531-L0-R2ONLY v3: untouched S28b 0.531 Outer[7] + standalone downstream D2+DNX + S32 L0-R2ONLY (r1_enabled=False, T4 smoke 100% GREEN)"
+  },
+  {
+    "ref": 59564096,
+    "date": "2026-12-08 20:00:23.130000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.508,
+    "private": 0.395,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S33b-Pure0531-AdaptiveR1 v1: untouched S28b 0.531 Outer[7] + standalone downstream D2+DNX + S32 L0-R2ONLY + locked S33 AdaptiveR1 (T4 smoke 100% GREEN)"
+  },
+  {
+    "ref": 59538645,
+    "date": "2026-12-08 09:42:14.907000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.366,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S30a: fixed 2-subproc B2 (zero CUDA before spawn Pool4, 36.9MB RSS) + D2 + DNX + A1 + D6 (np246_d2_05dnx=0.48223, +0.050 vs 0531_base)"
+  },
+  {
+    "ref": 59511447,
+    "date": "2026-12-07 21:55:19.677000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.366,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S29b (a+b+A1+DNX): S29a + Frozen Cell 40 DreamsNX 2-seed VM (alpha=0.35, keepRel150, lib_tau=0.90)"
+  },
+  {
+    "ref": 59511412,
+    "date": "2026-12-07 21:54:30.037000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.367,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S29a (a+b+A1): sanpier 0.531 + B1 Wave-10 Prod+0.50D2 + D6 2xS20-Fwd384 Guard4of4 + strict ICE-blind A1 LinearRank_PinR1"
+  },
+  {
+    "ref": 59509579,
+    "date": "2026-12-07 20:55:39.503000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.367,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S28ab (a+b, v2): sanpier 0.531 + B1 Wave-10 Prod+0.50D2 + D6 2xS20-Fwd384 Guard4of4 (lib<0.825)"
+  },
+  {
+    "ref": 59508016,
+    "date": "2026-12-07 20:01:46.643000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.531,
+    "private": 0.368,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S28b (b): sanpier 0.531 + pure downstream D6 2xS20-Fwd384 Guard4of4 (lib<0.825)"
+  },
+  {
+    "ref": 59508012,
+    "date": "2026-12-07 20:01:40.233000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.364,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S28a (a): sanpier 0.531 + pure upstream B1 Wave-10 Prod+0.50D2 (zero-leakage C3a)"
+  },
+  {
+    "ref": 59458787,
+    "date": "2026-12-06 21:04:19.660000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.508,
+    "private": 0.403,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S21 v2 (Sub 2/2, kernel v4): S20a + 2xS20-XPhys-Fwd384(S2+S3, 20ch Zero-NIST, w=0.30/0.35) + C1-Guarded Unanimous Top-10 R1(c1=0.825,z=1.50,g=0.06,m=0.40) T4 46.8m BIT-EXACT GREEN"
+  },
+  {
+    "ref": 59456704,
+    "date": "2026-12-06 19:52:06.833000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.501,
+    "private": 0.394,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S20a v1 (Sub 1/2): S12b(0.526) + S18a Spec-Long + S19-H1P 80k scale-aligned + TOP_NEIGHBOURS=12 (Zero-NIST, T4 45.1m GREEN, Codex APPROVED)"
+  },
+  {
+    "ref": 59418772,
+    "date": "2026-12-06 02:33:38.130000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.494,
+    "private": 0.382,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-9 S16c2 (Socket 1 + Socket 2 Combined): S15c + Pre-Merge PubChem Top-100 Dual-FIORA (w=0.08/0.08 before ICE+GL) + VT0 Dual-FIORA Stepped-CE prob_avg (w=0.35/0.35), Codex locked"
+  },
+  {
+    "ref": 59416844,
+    "date": "2026-12-06 01:28:51.423000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.503,
+    "private": 0.379,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-9 S16b (Socket 1 ONLY): S15c + Pre-Merge PubChem Top-100 Dual-FIORA RawFI/0.15 (Frozen + Cold-Decoy Seed-42, w=0.08/0.08, before ICE+GL, Codex locked)"
+  },
+  {
+    "ref": 59415078,
+    "date": "2026-12-06 00:35:24.577000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.382,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-9 S16a (Socket 2 ONLY): S15c + VT0 Dual-FIORA Stepped-CE prob_avg (Frozen + Cold-Decoy Seed-42, w=0.35/0.35, Codex locked)"
+  },
+  {
+    "ref": 59409567,
+    "date": "2026-12-05 21:37:28.923000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.521,
+    "private": 0.38,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-8 S15c: S2-v2 + FLARE-v1/v2(120p) + Batched Pure-FP32 FIORA-OS v1.0.0 + Blind-Verified Y2 R1 Gate"
+  },
+  {
+    "ref": 59400907,
+    "date": "2026-12-05 17:03:25.083000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.523,
+    "private": 0.378,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-7 S14c Pure-MS2 Safe Residual (S1-v2 0.523 base + FLARE-v1/v2(120p) ce_strat bounded consensus Ranks 2-10, KEEP1, TailLock 11-25, lib>=0.825, disp<=2, continuous s1_v2 base_scores)"
+  },
+  {
+    "ref": 59378053,
+    "date": "2026-12-05 06:19:46.310000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.522,
+    "private": 0.36,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-7 S13b Safe Residual (Public 0.522 mizero/v214 base + FRNet+FLARE-v1/v2(120p) ce_strat bounded consensus Ranks 2-10, KEEP1, TailLock 11-25, lib>=0.825, disp<=2)"
+  },
+  {
+    "ref": 59377946,
+    "date": "2026-12-05 06:16:25.443000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.526,
+    "private": 0.382,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-7 S12b Safe Residual (S2-v2 0.524 base + FLARE-v1/v2(120p) ce_strat bounded consensus Ranks 2-10, KEEP1, TailLock 11-25, lib>=0.825, disp<=2)"
+  },
+  {
+    "ref": 59365915,
+    "date": "2026-12-04 23:37:06.687000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.493,
+    "private": 0.357,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-6 S11-v6 Challenger Pure-MS2 (7ch FLARE-v2-Large + Source-Stratified Recall Rescue + ACR Class-3 Dual-Orthogonal Neural Verification, ce_strat k=8, 0% Bio, 12/12 Class1)"
+  },
+  {
+    "ref": 59364852,
+    "date": "2026-12-04 22:46:48.220000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.483,
+    "private": 0.359,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-6 S10-v6 FLARE-v2-Large Fortress Pure-MS2 (7ch w6_joint_v1v2 +0.00993 wMRR p=0.9965, 2.54M clean real spectra, ce_strat k=8, Per-Fold Rank Match, 0% Bio, 12/12 Class1)"
+  },
+  {
+    "ref": 59359907,
+    "date": "2026-12-04 19:18:54.680000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.447,
+    "private": 0.358,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-6 S9-v6 Recall-Omni Pure-MS2 (Top-25 ref-norm Dual-Orthogonal Recall Rescue +25 cands, tau=0.75/pen=0.30, 2-isomer tanh, 0% Bio, 12/12 Class1)"
+  },
+  {
+    "ref": 59357761,
+    "date": "2026-12-04 17:55:58.513000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.464,
+    "private": 0.361,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-5 S8-v5 Hybrid (5f RawPeak-FLARE + 5f DreaMS-v5-GINE + v3/v4 + FRNet + 0.07 MS2-gated Bio, 12/12 Class1)"
+  },
+  {
+    "ref": 59357735,
+    "date": "2026-12-04 17:55:09.320000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.469,
+    "private": 0.353,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Wave-5 S7-v5 Pure-MS2 Fortress (5f RawPeak-FLARE + 5f DreaMS-v5-GINE + v3/v4 + FRNet + drift-mass, 0% Bio, 12/12 Class1)"
+  },
+  {
+    "ref": 59319617,
+    "date": "2026-12-03 22:09:20.583000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.514,
+    "private": 0.374,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S4-v3 Pure-MS2-Fortress(N1,ZeroBio) + 5fold-DreaMS-v3(0.912AUC)+v2 + NP1500-L1 + Top100-Rescue + Dedup"
+  },
+  {
+    "ref": 59319574,
+    "date": "2026-12-03 22:07:25.557000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.507,
+    "private": 0.382,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S3-v3 Super0521(N1) + 5fold-DreaMS-v3(0.912AUC)+v2 + NP1500-L1 + GatedBio + Top100-Rescue + Dedup"
+  },
+  {
+    "ref": 59315667,
+    "date": "2026-12-03 19:25:18.680000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.524,
+    "private": 0.38,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S2-v2 5fold-DreaMS-v2 + Gated-BioPrior + 3Fam-Frechet + TailLock(11-25) + T5-Analog"
+  },
+  {
+    "ref": 59315657,
+    "date": "2026-12-03 19:25:01.650000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.523,
+    "private": 0.377,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "S1-v2 Pure-MS2 Unlocked-FRNet + Top10-Frechet + TailLock(11-25) + T5-Analog"
+  },
+  {
+    "ref": 59313169,
+    "date": "2026-12-03 17:54:36.847000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.521,
+    "private": 0.363,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "Public 0.521 AS355 control anchor (kozykappa verbatim)"
+  },
+  {
+    "ref": 59275299,
+    "date": "2026-12-02 23:54:56.163000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.503,
+    "private": 0.363,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "rank5 plus both Engine-2 GBM families at depth 7"
+  },
+  {
+    "ref": 59274025,
+    "date": "2026-12-02 23:04:04.220000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.502,
+    "private": 0.362,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "rank5 head preservation plus Engine-2 GBM depth 7"
+  },
+  {
+    "ref": 59272887,
+    "date": "2026-12-02 22:14:20.640000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.366,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "rank5 head preservation plus neutral-loss tail reranking, rank1 and candidate set preserved"
+  },
+  {
+    "ref": 59271765,
+    "date": "2026-12-02 21:27:41.087000",
+    "status": "SubmissionStatus.COMPLETE",
+    "public": 0.51,
+    "private": 0.366,
+    "selected": null,
+    "file_name": "submission.csv",
+    "desc": "rank5 pre-VT head preservation; 413-molecule held-out paired MRR +0.01159"
+  }
+]
