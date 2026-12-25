@@ -1,0 +1,21 @@
+# Curated Milestone Submission Notebooks (`notebooks/`)
+
+This directory preserves **13 milestone Kaggle submission notebooks** (each `< 1.05 MiB`, total ~13 MiB) spanning our full architectural evolution from independent zero-NIST pipelines (`S20a`, `S21 v2`) through `S32b/S33b`, `S54 BioNP 37→25`, and final `Wave 1/2` (`P3 SafePlus`, `P4 Full`, `P2 TightFull`, `B25 R2`).
+
+| Notebook File | Kaggle Ref | Date (UTC) | Public LB | Private LB | Δ vs `0.532` Priv (`0.370`) | Role & Architectural Highlights |
+|---|---|---|---:|---:|---:|---|
+| [`casmi26-s21-s19-top12-xphys.ipynb`](casmi26-s21-s19-top12-xphys.ipynb) | `59458787` | `2026-12-06` | `0.508` | **`0.403`** | **`+0.033`** | **All-time #1 Private LB (~Rank #85 Silver!)** — Independent `S20a + 2x S20-XPhys-Fwd384` (20ch Zero-NIST) NOT anchored to `0.532`! |
+| [`casmi26-s33b-pure0531-adaptive-r1.ipynb`](casmi26-s33b-pure0531-adaptive-r1.ipynb) | `59564096` | `2026-12-08` | `0.508` | **`0.395`** | **`+0.025`** | **#2 Private LB** — Standalone downstream `D2 + DNX` Adaptive R1 on `S28b 0.531` |
+| [`casmi26-s20a-s19-top12.ipynb`](casmi26-s20a-s19-top12.ipynb) | `59456704` | `2026-12-06` | `0.501` | **`0.394`** | **`+0.024`** | **#3 Private LB** — Independent `S12b + S18a Spec-Long + S19-H1P 80k` + top-12 neighbors |
+| [`casmi26-s54t2-0532-8m-s55s56-4pr1.ipynb`](casmi26-s54t2-0532-8m-s55s56-4pr1.ipynb) | `59830977` | `2026-12-13` | `0.525` | **`0.393`** | **`+0.023`** | **#4 Private LB (Best on `0.532` base!)** — `BioNP 37→25` 8-Judge (`+S55 +S56-v2`) + full `R2–25` re-ranking + 4P R1 |
+| [`casmi26-s54t1a-0532-3p-r1-3tricks.ipynb`](casmi26-s54t1a-0532-3p-r1-3tricks.ipynb) | `59828639` | `2026-12-13` | `0.523` | **`0.392`** | **`+0.022`** | **#5 Private LB** — `BioNP 37→25` 6-Judge + 3-Tricks (`R2–25` lib-shield removal + 37→25 pool + 75%Z/25%RRF) |
+| [`casmi26-s54t2b-0532-8m-self3p-r1.ipynb`](casmi26-s54t2b-0532-8m-self3p-r1.ipynb) | `59833214` | `2026-12-13` | `0.529` | **`0.389`** | **`+0.019`** | **#6 Private LB (~Bronze)** — `S54-T2` + Zero-ICEBERG Self3P R1 |
+| [`casmi26-s32b-pure0531-l0-r2only.ipynb`](casmi26-s32b-pure0531-l0-r2only.ipynb) | `59564098` | `2026-12-08` | `0.516` | **`0.386`** | **`+0.016`** | **#7 Private LB** — Standalone downstream `D2 + DNX` R2-only on `0.531` |
+| [`casmi26-s55-s2a-pure0532-self3p-r1plus.ipynb`](casmi26-s55-s2a-pure0532-self3p-r1plus.ipynb) | `59864509` | `2026-12-14` | `0.532` | **`0.383`** | **`+0.013`** | **Wave 1 Sub 2 (`Clean2`)** — Pure `0.532` + `BioNP Novel-12` + relaxed `Self3P` (`tau=0.80, bm=0.50, mm=0.15, cap=14%`) |
+| [`casmi26-s55-w2-p3-safeplus.ipynb`](casmi26-s55-w2-p3-safeplus.ipynb) | `59873884` | `2026-12-14` | **`0.537`** | **`0.382`** | **`+0.012`** | **Wave 2 Slot 5 (`P3 SafePlus` v3 — Highest Public LB & Best Wave-2 Private LB)** — `0.80/0.50 + w38=1.0 + L3A(9.5) + L2_V11 + NegAcid + MT8 + cdx 5 fixes + R2-Swap`, **`L3B=OFF`** |
+| [`casmi26-s55-w2-p4-full.ipynb`](casmi26-s55-w2-p4-full.ipynb) | `59871114` | `2026-12-14` | **`0.537`** | `0.381` | `+0.011` | **Wave 2 Slot 3 (`P4 Full` v1)** — `0.80/0.50 + w38=1.0 + L3A + L2 + L3B_All5 + NegAcid + MT8` |
+| [`casmi26-s55-w2-p2-tightfull.ipynb`](casmi26-s55-w2-p2-tightfull.ipynb) | `59871117` | `2026-12-14` | **`0.537`** | `0.381` | `+0.011` | **Wave 2 Slot 4 (`P2 TightFull` v3)** — `0.75/0.90 + w38=1.0 + L3A + L2 + L3B_All5 + NegAcid + MT8` |
+| [`casmi26-s55-w2-b25-r2.ipynb`](casmi26-s55-w2-b25-r2.ipynb) | *(Commit only)* | `2026-12-14` | — | — | — | **Wave 2 `B25 R2` v2** — 100% Base-25 (`allow_novel_r1=False`) + hardened noncompensatory `L3B_All5` + `R2-Swap` (green audit, unsubmitted Slot 5 runner-up) |
+| [`casmi26-cosmorin-0-532-exact-control.ipynb`](casmi26-cosmorin-0-532-exact-control.ipynb) | `59741605` | `2026-12-12` | `0.532` | `0.370` | `0.000` | **Public `0.532` Control Anchor** — Byte-identical Cosmorin `0.532` control (`42/42` untouched baseline) |
+
+> **Reproducibility Note**: The builders for Wave 1/2 and S54 notebooks live in [`../scripts/build_wave2_nod2_nb.py`](../scripts/build_wave2_nod2_nb.py), [`../scripts/build_s55_residual_0532_nb.py`](../scripts/build_s55_residual_0532_nb.py), and [`../scripts/build_s54_final_0leak_nb.py`](../scripts/build_s54_final_0leak_nb.py). Large `.pt` checkpoints and `.parquet` indices are excluded from git via `.gitignore` and archived on Kaggle private datasets.
