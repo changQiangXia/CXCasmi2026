@@ -1,67 +1,90 @@
-# Enveda CASMI 2026 — 全周期科研、代码与复盘知识归档库 (`CXCasmi2026`)
+# Enveda CASMI 2026 — 比赛全记录、源码与复盘归档 (`CXCasmi2026`)
 
 > **[English](README.md)** | **[简体中文](README.zh-CN.md)**
 
-本仓库是 **Enveda CASMI 2026 — Molecule ID From Mass Spectra**（`enveda-CASMI26-molecule-id-mass-spectra`，**7,425 支队伍、262,000+ 次提交**，评测指标：400 个隐藏 `timsTOF` 天然产物分子的 **MRR@25**，其中 Public `125` 分子 / Private `275` 分子）的完整结构化归档。
+---
 
-仓库面向**长期信息萃取与跨赛复用**（同时服务人类速览与未来 AI Agent 秒级检索）：完整保留零 NIST 核心源码（`src/`、`scripts/`、`tests/`）、13 个里程碑提交 Notebook、全部 50 发线上提交的公私榜法医级复盘、116 份历史调研与 `Codex (xhigh)` 对抗审计记录、可迁移领域与工程 Playbook、中英双语关键词结构化知识卡片，以及 **19 篇官方逐字抓取的顶级选手 Write-up（`#1`–`#24` 全部已公开金牌 + 关键银牌震荡复盘）** 及其横向综述。
+## 一、30 秒看懂这场比赛在做什么（大白话版）
+
+- **比赛任务**：给仪器测出来的**质谱图**（把一个未知天然产物分子打碎成一堆碎片，记录每个碎片的重量和信号强弱），让你倒推出**原本的 2D 化学结构（SMILES）**。
+- **怎么算分**：每个分子允许你猜 **25 个答案**（按把握从高到低排），用 **MRR@25** 打分——第 1 名猜中得 `1.0` 分，第 2 名猜中得 `0.5` 分，第 5 名猜中得 `0.2` 分，前 25 名都没猜中得 `0` 分。
+- **最关键的背景**：全网 **7,425 支队伍、262,000+ 次提交**，而隐藏测试集一共只有 **400 个分子**——其中 **Public 榜只占 125 个，Private 终榜占 275 个**！
+- **一句话总结本赛最大反转**：公开区人手一份的 `0.532` 热门脚本在 125 个公榜分子上严重背题过拟合，终榜直接大跳水到 **`0.370`**（跌出前 1,200 名）；我方终局叠在 `0.532` 上的 **Wave 2 (`P3 SafePlus`)** 在公榜冲到 `0.537`、私榜稳步提升到 **`0.382`**（官方第 **#372** 名），但**我方真正私榜最高的两发其实是早期未绑死 `0.532` 的独立自研版 `S21 v2` (`0.403`，约 #85 银牌区！) 和大胆重构 R2–25 候选池的 `S54-T2` (`0.393`)**。
+
+![Public vs Private LB Shakeup Across All 50 Submissions](assets/diagrams/fig1_public_vs_private_shakeup.png)
+*图 1：我方全部 50 次提交的公私榜对照散点图。一眼就能看清核心规律：公榜分数越高（右侧橙点/红叉），反而因为绑死了 `0.532` 公共底座而吃到了 `-0.16` 跳水；左侧独立自研零 NIST 管道（绿菱形 `S21 v2` `0.403`）与大胆换池重排（紫三角 `S54-T2` `0.393`）才是私榜真正的王者。*
 
 ---
 
-## 最终战绩与公私榜全景快照
+## 二、战绩快照：我方代表提交 vs 顶级标杆
 
-| 路线 / 代表提交 | Kaggle Ref | Public LB | **Private LB** | 震荡 (Priv−Pub) | 较 `0.532` 锚点 (`0.370`) | 关键说明 |
+| 路线 / 代表版本 | Kaggle Ref | 公榜 (125题) | **私榜 (275题)** | 跳水幅度 | 比 `0.532` 锚点多拿 | 大白话定位 |
 |---|---|---:|---:|---:|---:|---|
-| **全期最高独立自研 (`S21 v2`)** | `59458787` | `0.508` | **`0.403`** | `-0.105` | **`+0.033`** | *未选中峰值（约 **#85 银牌区**！）* — 独立 `S20a + 2×S20-XPhys-Fwd384`（20ch Zero-NIST，**未锚定 `0.532`**） |
-| **强下游改写版 (`S33b`)** | `59564096` | `0.508` | **`0.395`** | `-0.113` | **`+0.025`** | *未选中* — `0.531` 上独立下游 `D2 + DNX` Adaptive R1 |
-| **独立上游版 (`S20a`)** | `59456704` | `0.501` | **`0.394`** | `-0.107` | **`+0.024`** | *未选中* — `S12b + S18a Spec-Long + S19-H1P 80k` |
-| **`0.532` 系最高 (`S54-T2`)** | `59830977` | `0.525` | **`0.393`** | `-0.132` | **`+0.023`** | *未选中* — **`BioNP 37→25` 全池 R2–25 重排** + 8 裁判 (`+S55 +S56-v2`)，比 Wave 2 高 `+0.011`！ |
-| **`S54-T1A` / `S54-T2B`** | `59828639` / `59833214` | `0.523` / `0.529` | **`0.392` / `0.389`** | `-0.131` / `-0.140` | `+0.022` / `+0.019` | *未选中* — `BioNP 37→25` + 3-Tricks / Zero-ICEBERG R1 |
-| **Wave 1 `Clean2`** | `59864509` | `0.532` | **`0.383`** | `-0.149` | **`+0.013`** | 纯 `0.532` + `BioNP Novel-12` + 宽松 `Self3P` R1 (`0.80/0.50`) |
-| **Wave 2 Slot 5 `P3 SafePlus` v3** | `59873884` | **`0.537`** | **`0.382`** | `-0.155` | **`+0.012`** | **最高 Public LB & Wave-2 最高 Private LB**（`L3B=OFF` + `cdx` 5 项加固 + `R2-Swap`，验证终局 `cdx` 翻票正确） |
-| **Wave 2 `P4 Full` / `P2 TightFull`（官方终榜）** | `59871114` / `59871117` | **`0.537`** | **`0.381`** | `-0.156` | **`+0.011`** | **官方最终排名：`#372` / 7,425 队 (`0.381`)** |
-| **公共 `0.532` 逐字节对照锚点** | `59741605` | `0.532` | `0.370` | **`-0.162`** | `0.000` | 公共脚本悬崖（千队扎堆 `#1,200–#1,975`） |
-| **金牌区标杆** | — | — | **`0.509` (`#1`) / `0.443` (`#15`)** | — | `+0.139` / `+0.073` | `#1 MarvinTMB 0.509`、`#2 Ignis 0.486`、`#3 Camaro 0.473`、`#4 Jensen 0.465` |
+| **我方独立自研最高 (`S21 v2`)** | `59458787` | `0.508` | **`0.403`** | `-0.105` | **`+0.033`** | *未选中（约 **#85 银牌区**）*：没绑 `0.532`，纯靠自研 `S20a + 2×S20-XPhys-Fwd384` |
+| **强下游改写 (`S33b`)** | `59564096` | `0.508` | **`0.395`** | `-0.113` | **`+0.025`** | *未选中*：敢用独立下游大幅改写 `0.531` 的 Rank-1 |
+| **`0.532` 破壳重排最高 (`S54-T2`)** | `59830977` | `0.525` | **`0.393`** | `-0.132` | **`+0.023`** | *未选中*：把 `BioNP` 新候选塞进第 2–25 名整体重排，公榜小跌但私榜暴涨！ |
+| **Wave 1 宽松改判 (`Clean2`)** | `59864509` | `0.532` | **`0.383`** | `-0.149` | **`+0.013`** | 纯 `0.532` + 零泄漏三家族议会只改 Rank-1 |
+| **Wave 2 第 5 槽 (`P3 SafePlus`)** | `59873884` | **`0.537`** | **`0.382`** | `-0.155` | **`+0.012`** | **最高公榜 & Wave-2 最高私榜**（关掉未验证的 `L3B` + 加 `cdx` 5 项安全加固 + `R2-Swap`） |
+| **Wave 2 `P4 Full` / `P2`（官方计分）** | `59871114` / `59871117` | **`0.537`** | **`0.381`** | `-0.156` | **`+0.011`** | **官方最终成绩：#372 / 7,425 队** |
+| **公共 `0.532` 原版锚点** | `59741605` | `0.532` | `0.370` | **`-0.162`** | `0.000` | 千队扎堆的公共脚本悬崖（约 #1,200–#1,975 名） |
+| **金牌区标杆（前 15 名）** | — | — | **`0.509` (`#1`) / `0.443` (`#15`)** | — | `+0.139` / `+0.073` | `#1 MarvinTMB 0.509`、`#2 Ignis 0.486`、`#3 Camaro 0.473`、`#4 Jensen 0.465` |
 
 ---
 
-## 四层高密度知识库导航
+## 三、一图看懂两套架构：我们的终局系统 vs 金牌军团系统
 
-### 第一层：核心复盘、量化台账、Playbook 与机读知识卡片（`archive/`）
-- **[`archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md`](archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md)** — **全期最核心文档**：法医级解剖公共 `0.532` 暴跌 `-0.162` 背后的 125 分子公榜过拟合真相，揭示为何独立 `S21 v2` (`0.403`) 与破壳重排 `S54-T2` (`0.393`) 全面胜出，以及"重打一次直冲 `0.46–0.50` 金牌"的四步路线图。
-- **[`archive/SUBMISSION_LEDGER.md`](archive/SUBMISSION_LEDGER.md)** & **[`SUBMISSION_LEDGER.csv`](archive/SUBMISSION_LEDGER.csv)** — **全部 50 发提交精确账本**（Public/Private 分数、震荡差、各阶段演进、机读 CSV）。
-- **[`archive/MODEL_AND_EXPERIMENT_CATALOG.md`](archive/MODEL_AND_EXPERIMENT_CATALOG.md)** — **模型家族谱系与证伪墓碑库**（覆盖 `S1–S56` 全部自研模型架构与 10 大已证伪/永久封杀方向，防止日后重复踩坑）。
-- **[`archive/PLAYBOOKS.md`](archive/PLAYBOOKS.md)** — **四套跨赛可复用 Playbook**：LC-MS/MS 物理建模铁律、抗大震荡验证体系、Kaggle 2×T4 Fail-Closed 工程清单、人类 + 多 AI Agent (`Gemini + Codex`) 红队对抗协作法则。
-- **[`archive/KNOWLEDGE_CARDS.jsonl`](archive/KNOWLEDGE_CARDS.jsonl)** — **18 张结构化知识卡片**（每条带中英双语关键词、证据指标、可执行铁律与溯源路径，供人类/未来 Agent 直接 `grep` 或加载）。
-- **[`archive/DOCUMENTS_INDEX.md`](archive/DOCUMENTS_INDEX.md)** — `history/` 目录下全部 **116 份历史调研、零泄漏审计与多轮 Codex 辩论文档**的分类标签索引。
-- **[`archive/audits/`](archive/audits/)** — 保留关键线上 Kaggle 审计 JSON（Wave 1/2 全绿回执、`wave2_nod2_strict_stack_audit.json`、`final_all_submissions_20261225.json`）。
+### 1. 我们终局 Wave 2 (`P3 SafePlus`) 是怎么跑的？
 
-### 第二层：顶级选手 Write-up 全景抓取与深度对比（`writeups/`）
-- **[`writeups/TOP_SOLUTIONS_SYNTHESIS.md`](writeups/TOP_SOLUTIONS_SYNTHESIS.md)** — **19 篇顶队方案横向综述（`#1`–`#24` 全部已公开金牌 + 6 篇高价值银牌复盘）**，系统提炼金牌军团突破 `0.44–0.51` 的 **6 大决胜支柱**（千万级合成谱数据飞轮、真 Class-3 生成与碎片重组、近亿级 PubChem 检索与 RDKit 先去立体再互变异构铁律、单峰轴向与 80ch 成对精排、彻底剥离公共栈与 `Enveda-180` 捷径、抗公榜诱惑的 1+1 正交终选）并逐维对标我方差距。
-- **[`writeups/notes/`](writeups/notes/)** — 逐队精读结构化笔记：[`#1 MarvinTMB`](writeups/notes/rank01_MarvinTMB.md)、[`#2 Ignis in Specu`](writeups/notes/rank02_Ignis_in_Specu.md)、[`#3 Camaro`](writeups/notes/rank03_Camaro.md)、[`#4 Jensen's mole(cule)s`](writeups/notes/rank04_Jensens_molecules.md)、[`#6 Kamil Machalica`](writeups/notes/rank06_Kamil_Machalica.md)、[`#8 DrHB`](writeups/notes/rank08_DrHB.md)、[`#11 ShunkiKyoya`](writeups/notes/rank11_ShunkiKyoya.md)、[`#12 deanodotdotdot`](writeups/notes/rank12_deanodotdotdot.md)、[`#16 24/365`](writeups/notes/rank16_24_365.md)、[`#18 赞美愚者`](writeups/notes/rank18_ZanMeiYuZhe.md)、[`#19/#23/#24 金牌汇总`](writeups/notes/rank19_23_24_Gold_Summary.md)、[`#33/#36/#40/#42/#61/#74 银牌震荡与从头生成精选`](writeups/notes/silver_shakeup_and_denovo_highlights.md)。
-- **[`writeups/raw/`](writeups/raw/)** — 19 篇官方 Kaggle Write-up 的**永久离线原文 Markdown** + [`LEADERBOARD_WRITEUPS_INDEX.json`](writeups/LEADERBOARD_WRITEUPS_INDEX.json)（全部 63 条榜单 Write-up 链接索引）。
+![Our Final Wave-2 Architecture](assets/diagrams/fig2_our_wave2_architecture.png)
+*图 2：我方 Wave-2 推理架构。核心思想是“不破坏原 `0.532` 底座、在外面包一层零泄漏的独立审稿团”：先用双塔模型从 54.7 万天然产物库捞出 12 个新候选拼成 37 候选池，再让 **3 个完全独立的新模型家族**（正演图网络 `V12+V14`、峰-原子交叉注意力 `S56-v2`、双塔 `S38`）一起投票，只有大家意见高度一致、且通过质谱漂移校准与酸碱物理守卫时，才敢把新候选推到第 1 名或第 2 名；如果超时或出错就原子回退 `0.532`，做到零报错。*
 
-### 第三层：核心源码与里程碑提交 Notebook（`src/`、`scripts/`、`tests/`、`notebooks/`）
-- **`src/`** — 核心算法库（物理先验编码器、`s19_h1p_model.py`、加合物与质谱特征工具）。
-- **`scripts/`** — 训练脚本、严格零泄漏验证器（`eval_wave2_nod2_strict_stack.py`、`eval_cv_v3.py`、`strict_0leak_p0_eval.py`）与生产 Notebook 构建器（`build_wave2_nod2_nb.py`、`build_s55_residual_0532_nb.py`、`build_s54_final_0leak_nb.py`）。
-- **`tests/`** & **`configs/`** — 单元测试、Fail-Closed 压测脚本、配置文件与环境依赖（`requirements.txt`、`requirements-repro312.txt`）。
-- **[`notebooks/`](notebooks/README.md)** — 精选 **13 个里程碑提交 Notebook**（单文件均 `< 1.05 MiB`），涵盖 `S21 v2` (`0.403`)、`S33b` (`0.395`)、`S20a` (`0.394`)、`S54-T2` (`0.393`)、`Clean2` (`0.383`)、`P3 SafePlus` (`0.382`)、`P4/P2/B25` 及 `0.532` 对照锚点。
+### 2. 为什么金牌选手能冲到 `0.45–0.51`，而公共底座系卡在 `0.37–0.39`？
 
-### 第四层：完整历史研究与对抗审计档案（`history/`）
-- 保留 `history/docs/`、`history/artifacts/`、`history/documents/`、`history/wave2_debates/` 共 **116 份原始 Markdown 档案**，全部可在 [`archive/DOCUMENTS_INDEX.md`](archive/DOCUMENTS_INDEX.md) 中按标签与标题一键定位。
+![Gold-Medal Architecture vs Public-Stack Overlay](assets/diagrams/fig3_gold_vs_ours_architecture.png)
+*图 3：金牌架构（上半区）与公共底座叠加路线（下半区）的本质代差。金牌队并不是靠更复杂的后处理规则，而是抓住了四个根本杠杆：① 用自训“虚拟质谱仪”给 600 万天然产物刷出 **300 万–2,900 万张模拟谱图**喂大新模型；② 查近亿级 PubChem + 真正能**凭空写出库外新分子**的生成/重组引擎；③ 精确到单峰对单峰的**二维轴向精排**专破同分异构体难题；④ 彻底不碰 `0.532` 公共栈、坚决不被 125 题公榜带节奏。*
 
 ---
 
-## 日后快速检索示例（人类 / AI Agent 通用）
+## 四、仓库地图（以后想查什么，点这里就行）
+
+| 目录 / 文件 | 里面有什么（大白话说明） |
+|---|---|
+| **[`archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md`](archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md)** | **最值得先读的复盘**：讲清楚全部 50 次提交怎么从 `0.403` 走到 `0.382`，复盘 2 个最贵弯路和 3 个做对的决定，以及“重打一次怎么冲金牌”。 |
+| **[`writeups/TOP_SOLUTIONS_SYNTHESIS.md`](writeups/TOP_SOLUTIONS_SYNTHESIS.md)** | **19 篇顶队方案总综述**：逐字抓取了 #1–#24 全部已公开金牌 + 6 篇高赞银牌震荡贴，提炼出 6 大决胜秘密并与我方逐项对比。逐队精读见 [`writeups/notes/`](writeups/notes/)，原文见 [`writeups/raw/`](writeups/raw/)。 |
+| **[`archive/PLAYBOOKS.md`](archive/PLAYBOOKS.md)** | **跨赛可复用实战手册**：质谱物理避坑、防公榜过拟合验证、Kaggle T4 防超时工程清单、人类 + 双 AI (`Gemini + Codex`) 协作法则。 |
+| **[`archive/SUBMISSION_LEDGER.md`](archive/SUBMISSION_LEDGER.md)** & **[`.csv`](archive/SUBMISSION_LEDGER.csv)** | **50 发提交全量账本**：每一次提交的日期、Ref、公榜、私榜、跳水幅度、版本说明一键可查。 |
+| **[`archive/MODEL_AND_EXPERIMENT_CATALOG.md`](archive/MODEL_AND_EXPERIMENT_CATALOG.md)** | **自研模型家谱 + 踩坑墓碑库**：汇总 `S1–S56` 所有模型，以及 10 个已经实测证伪的方向（以后别再踩一遍）。 |
+| **[`archive/KNOWLEDGE_CARDS.jsonl`](archive/KNOWLEDGE_CARDS.jsonl)** | **18 张结构化知识卡片**：带中英双语关键词，以后无论是你自己 `grep` 还是交给 AI Agent 读取，都能一秒捞出对应经验。 |
+| **[`archive/DOCUMENTS_INDEX.md`](archive/DOCUMENTS_INDEX.md)** | **116 份历史文档总目录**：把 `history/` 里保存的全部科研报告、零泄漏审计和 Codex 辩论按标签建好索引。 |
+| **[`notebooks/README.md`](notebooks/README.md)** | **13 个里程碑提交 Notebook**（单文件均 `< 1.05 MiB`），涵盖 `S21 v2 (0.403)`、`S54-T2 (0.393)`、`P3 SafePlus (0.382)`、`0.532` 锚点等。 |
+| **`src/` · `scripts/` · `tests/` · `configs/`** | 完整可复现的零 NIST 核心源码、训练/评测脚本、Notebook 构建器与单元测试。 |
+
+---
+
+## 五、核心术语大白话速查表（防止以后看忘了）
+
+- **Class 1 / Class 2 / Class 3（三类考题）**：
+  - **Class 1（开卷原题，约 16%）**：这个分子以前测过质谱且在参考库里，直接比谱图相似度就能认出来。
+  - **Class 2（见过名字没见过谱图，约 45%）**：这个分子在 PubChem / COCONUT 等化学库里能查到结构，但没人公开过它的实测质谱，需要模型靠化学规律猜。
+  - **Class 3（全库查无此人，约 39%）**：全新天然产物，全世界公开数据库里根本没有它的结构，光靠查库得分注定是 `0`，必须靠生成模型或化学碎片重组“造”出来！
+- **同分异构体墙（Isomer Wall）**：分子式（原子种类和数量）一模一样、但连接方式不同的兄弟分子。库内猜错的题里有 **83%–94%** 都是败给了同分异构体！
+- **正演模型（Forward Model，如 GLACIER / ICEBERG / V12 / V14）**：输入“分子结构”，预测“它打碎后会出什么质谱图”，再拿预测图去和实测图比对。
+- **逆向 / 生成模型（Inverse / De Novo，如 FPNet / Qwen3.5-0.8B）**：输入“实测质谱图”，直接预测分子指纹或直接把 SMILES 字符串一个字符一个字符写出来。
+- **`KEEP1` 与 `lib_shield`**：公共脚本里常用的保守规则——锁死原第 1 名不动（`KEEP1`），或者当参考库相似度 `≥ 0.80` 时拒绝改排（`lib_shield`）。在公榜能防暴跌，但在私榜容易把 `0.532` 的错排位锁死。
+- **Zero-NIST & 0-Leak**：严格不使用禁止商用的 NIST 谱库；并且做本地验证时，把同一分子及其立体/互变异构体（甚至相似骨架）彻底隔离在训练和验证两边，防止模型靠“偷看答案”拿到虚高分。
+
+---
+
+## 六、一键速查命令（给未来的自己或 AI Agent）
 
 ```bash
-# 按中英双语关键词秒查核心经验卡片
+# 按中英关键词检索 18 张高密度经验卡片
 grep -i "合成谱图\|互变异构\|公榜过拟合\|axial-attention\|class3" archive/KNOWLEDGE_CARDS.jsonl
 
-# 查看全期 Private LB 前 10 名提交记录
+# 按私榜分数列出我方前 10 名提交
 python3 -c "import csv; rows=list(csv.DictReader(open('archive/SUBMISSION_LEDGER.csv'))); \
   [print(r['private_lb'], r['public_lb'], r['ref'], r['wave'], r['description'][:60]) \
    for r in sorted(rows, key=lambda x: float(x['private_lb']), reverse=True)[:10]]"
 ```
 
-*说明：~105 GB 原始数据、中间 `.parquet` 与 `.pt` 模型权重已通过 `.gitignore` 严格剔除（权重留存于 Kaggle 私有数据集）；本归档仓体积精简至 ~25 MB，开箱即可完整阅读、检索与复现核心代码。*
+*注：原始竞赛数据与 `.pt` 模型权重（约 105 GB）已通过 `.gitignore` 排除（权重留存于 Kaggle 私有数据集）；本归档仓库精简至 ~24 MB，包含全部源码、架构图、复盘与顶队精华。*
