@@ -8,8 +8,8 @@
 
 - **The Task**: Given a tandem mass spectrum (MS/MS — what happens when you smash an unknown natural-product molecule into fragments and measure their masses and intensities), predict its **2D chemical structure (SMILES)**.
 - **The Metric**: Up to **25 ranked guesses** per molecule, scored by **MRR@25** (1st place hit = `1.0`, 2nd = `0.5`, 5th = `0.2`, miss = `0.0`).
-- **The Scale & The Twist**: **7,425 teams and 262,000+ submissions** competed on just **400 hidden `timsTOF` natural-product molecules** — **125 on Public LB (31%)** and **275 on Private LB (69%)**.
-- **The Big Takeaway**: The popular public `0.532` notebook stack was heavily overfitted to those 125 Public molecules and crashed to **`0.370` Private** (Rank `#1,200+`). Our final **Wave-2 `P3 SafePlus`** overlay pushed Public to `0.537` and genuinely lifted Private to **`0.382`** (Official Rank **`#372`**), while our **highest-scoring Private runs were actually our earlier independent zero-NIST pipeline `S21 v2` (`0.403`, ~Rank `#85` Silver!) and our full R2–25 `BioNP 37→25` reranker `S54-T2` (`0.393`)**.
+- **The Scale & The Twist**: **7,276 final ranked teams (7,425 pre-cleanup) and 262,000+ submissions** competed on **~400 hidden `timsTOF` natural-product molecules** — **~125 on Public LB (31%)** and **~275 on Private LB (69%)**.
+- **The Big Takeaway**: The popular public `0.532` notebook stack was heavily overfitted to those ~125 Public molecules and crashed to **`0.370` Private** (`857` teams tied at `#1,126–#1,982`). Our final **Wave-2** overlays pushed Public to `0.537` and genuinely lifted Private to **`0.381–0.382`** (Official Rank **`#372 / 7,276`**, Top `5.11%` **Bronze Medal**, just 9 spots shy of Silver `#363 = 0.381`, while Slot 5 **`P3 SafePlus = 0.382`** itself sits inside Silver `#325–#362`!). Even more striking, our **highest-scoring Private runs were our earlier independent zero-NIST pipeline `S21 v2` (`0.403`, `#84–#88`, Top `1.2%` High Silver!) and our full R2–25 `BioNP 37→25` reranker `S54-T2` (`0.393`, `#163–#165`)**.
 
 ![Public vs Private LB Shakeup Across All 50 Submissions](assets/diagrams/fig1_public_vs_private_shakeup.png)
 *Figure 1: All 50 of our scored submissions (Public vs Private MRR@25). Higher Public scores on the right were anchored to the `0.532` public stack and inherited its `-0.16` shakeup; independent zero-NIST models (`S21 v2`, `0.403`) and full `BioNP 37→25` reranking (`S54-T2`, `0.393`) generalized far better on Private LB.*
@@ -20,14 +20,14 @@
 
 | Route / Submission | Kaggle Ref | Public LB (125 mols) | **Private LB (275 mols)** | Shakeup | Δ vs `0.532` (`0.370`) | Plain-English Summary |
 |---|---|---:|---:|---:|---:|---|
-| **Best Independent Pipeline (`S21 v2`)** | `59458787` | `0.508` | **`0.403`** | `-0.105` | **`+0.033`** | *Unselected (~Rank `#85` Silver!)* — Built independently (`S20a + 2×S20-XPhys-Fwd384`, zero-NIST, NOT anchored to `0.532`) |
-| **Strong Downstream Override (`S33b`)** | `59564096` | `0.508` | **`0.395`** | `-0.113` | **`+0.025`** | *Unselected* — Standalone `D2 + DNX` adaptive Rank-1 override on `0.531` |
-| **Best `0.532` Reranker (`S54-T2`)** | `59830977` | `0.525` | **`0.393`** | `-0.132` | **`+0.023`** | *Unselected* — Full `R2–25` reranking with `BioNP 37→25` 8-Judge (`+S55 +S56-v2`); dipped on Public, crushed Private! |
-| **Wave 1 `Clean2`** | `59864509` | `0.532` | **`0.383`** | `-0.149` | **`+0.013`** | Pure `0.532` + zero-leak 3-family Rank-1 voting (`0.80/0.50`) |
-| **Wave 2 Slot 5 `P3 SafePlus` v3** | `59873884` | **`0.537`** | **`0.382`** | `-0.155` | **`+0.012`** | Best Public LB & Best Wave-2 Private (`L3B=OFF` + `cdx` 5 safety fixes + `R2-Swap`) |
-| **Wave 2 `P4 Full` / `P2` (Official)** | `59871114` / `59871117` | **`0.537`** | **`0.381`** | `-0.156` | **`+0.011`** | **Official Final Standing: Rank `#372` / 7,425** |
-| **Public `0.532` Control Anchor** | `59741605` | `0.532` | `0.370` | **`-0.162`** | `0.000` | Public-notebook cliff (~Rank `#1,200–#1,975`) |
-| **Gold Medal Benchmarks** | — | — | **`0.509` (`#1`) / `0.443` (`#15`)** | — | `+0.139` / `+0.073` | `#1 MarvinTMB 0.509`, `#2 Ignis 0.486`, `#3 Camaro 0.473`, `#4 Jensen 0.465` |
+| **Best Independent Pipeline (`S21 v2`)** | `59458787` | `0.508` | **`0.403`** | `-0.105` | **`+0.033`** | *Unselected (`#84–#88`, Top `1.2%` High Silver!)* — Independent `S20a + 2×S20-XPhys-Fwd384`, zero-NIST, NOT anchored to `0.532` |
+| **Strong Downstream Override (`S33b`)** | `59564096` | `0.508` | **`0.395`** | `-0.113` | **`+0.025`** | *Unselected (`#148–#153` Silver)* — Standalone `D2 + DNX` adaptive Rank-1 override on `0.531` |
+| **Best `0.532` Reranker (`S54-T2`)** | `59830977` | `0.525` | **`0.393`** | `-0.132` | **`+0.023`** | *Unselected (`#163–#165` Silver)* — Full `R2–25` reranking with `BioNP 37→25` 8-Judge (`+S55 +S56-v2`); dipped on Public, crushed Private! |
+| **Wave 1 `Clean2`** | `59864509` | `0.532` | **`0.383`** | `-0.149` | **`+0.013`** | *Unselected (`#286–#324` Silver)* — Pure `0.532` + zero-leak 3-family Rank-1 voting (`0.80/0.50`) |
+| **Wave 2 Slot 5 `P3 SafePlus` v3** | `59873884` | **`0.537`** | **`0.382`** | `-0.155` | **`+0.012`** | Best Public LB & Best Wave-2 Private (`#325–#362` Silver; `L3B=OFF` + `cdx` 5 safety fixes + `R2-Swap`) |
+| **Wave 2 `P4 Full` / `P2` (Official)** | `59871114` / `59871117` | **`0.537`** | **`0.381`** | `-0.156` | **`+0.011`** | **Official Final Standing: `#372 / 7,276` (Top `5.11%` Bronze, 9 spots shy of Silver `#363`)** |
+| **Public `0.532` Control Anchor** | `59741605` | `0.532` | `0.370` | **`-0.162`** | `0.000` | Public-notebook cliff (`857` teams tied at **`#1,126–#1,982`**) |
+| **Gold Medal Benchmarks (Top 24)** | — | — | **`0.509` (`#1`) / `0.433` (`#24`)** | — | `+0.139` / `+0.063` | Official cutoffs (`N=7,276`): `Gold #24 = 0.433`, `Silver #363 = 0.381`, `Bronze #727 = 0.374` |
 
 ---
 
@@ -61,10 +61,10 @@
 
 ## 5. Plain-English Glossary
 
-- **Class 1 / Class 2 / Class 3**:
-  - **Class 1 (~16%)**: *Open-book match* — reference spectrum exists in a spectral library.
-  - **Class 2 (~45%)**: *Known molecule, unseen spectrum* — structure exists in PubChem/COCONUT, never measured by MS/MS.
-  - **Class 3 (~39%)**: *Truly novel natural product* — absent from all public databases; pure retrieval scores `0.0`, requiring de novo generation or fragment recombination.
+- **Class 1 / Class 2 / Class 3** *(test proportions are community estimates from #74, not official host disclosures)*:
+  - **Class 1 (Est. ~16%)**: *Open-book match* — reference spectrum exists in a spectral library.
+  - **Class 2 (Est. ~45%)**: *Known molecule, unseen spectrum* — structure exists in PubChem/COCONUT, never measured by MS/MS.
+  - **Class 3 (Est. ~39%)**: *Truly novel natural product* — absent from all public databases; pure retrieval scores `0.0`, requiring de novo generation or fragment recombination.
 - **Isomer Wall**: Molecules sharing the exact same molecular formula but wired differently; responsible for **83–94%** of in-database misses.
 - **Forward vs Inverse/De Novo Models**: *Forward* models (`GLACIER`, `ICEBERG`, `V12/V14`) predict a spectrum from a candidate molecule; *Inverse/De Novo* models (`FPNet`, `Qwen3.5-0.8B`) predict fingerprints or write SMILES directly from a spectrum.
 - **`KEEP1` & `lib_shield`**: Conservative overlay rules that lock Rank-1 or skip reranking when library cosine `≥ 0.80` — safe on small Public LB, but locks in an overfitted base's Private errors.

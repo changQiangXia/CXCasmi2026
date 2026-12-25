@@ -101,38 +101,40 @@ def make_fig1():
         plotted.add(b)
         ax.scatter(pub, priv, c=col, marker=mk, s=sz, edgecolors="#FFFFFF", linewidths=0.9, alpha=0.92, label=lbl, zorder=4)
 
-    # Benchmark horizontal lines
+    # Benchmark horizontal lines (exact official N=7,276 ranked teams cutoffs)
     benchmarks = [
-        (0.443, "Gold Cutoff (#15): 0.443  [ #1 MarvinTMB = 0.509 | #2 Ignis = 0.486 ]", "#B45309", "--"),
-        (0.401, "Silver Zone (#100): 0.401", "#475569", ":"),
-        (0.370, "Public 0.532 Cliff (#1,200+): 0.370  (-0.162 drop!)", "#DC2626", "-."),
+        (0.433, "Gold Cutoff (#24 / 7,276): 0.433  [ #1 MarvinTMB = 0.509 | #2 Ignis = 0.486 ]", "#B45309", "--"),
+        (0.381, "Silver Cutoff (#363, Top 5%): 0.381  [ Our Official: #372 Bronze (0.381) ]", "#475569", ":"),
+        (0.370, "Public 0.532 Cliff (#1,126-#1,982, 857 tied): 0.370  (-0.162 drop!)", "#DC2626", "-."),
     ]
     for yv, txt, col, ls in benchmarks:
         ax.axhline(yv, color=col, linestyle=ls, linewidth=1.3, alpha=0.8, zorder=2)
-        ax.text(0.443, yv + 0.0022, txt, fontsize=8.3, fontweight="bold", color=col, va="bottom")
+        y_off = 0.0022 if yv != 0.381 else 0.0018
+        ax.text(0.443, yv + y_off, txt, fontsize=8.1, fontweight="bold", color=col, va="bottom")
 
     # Annotated callouts for key submissions
     annots = [
-        (0.508, 0.403, "S21 v2 (0.508 -> 0.403)\nBest Private (~#85 Silver!)\nIndependent Zero-NIST", (0.485, 0.422), "#059669"),
-        (0.508, 0.395, "S33b (0.508 -> 0.395)\nAdaptive R1 Override", (0.467, 0.396), "#0284C7"),
-        (0.525, 0.393, "S54-T2 (0.525 -> 0.393)\nBioNP 37->25 R2-25 Rerank\n(+0.023 vs 0.532!)", (0.520, 0.415), "#7C3AED"),
-        (0.537, 0.382, "Wave-2 P3 SafePlus\n(0.537 -> 0.382, L3B=OFF)\nBeat P4/P2 (0.381)", (0.524, 0.354), "#D97706"),
-        (0.532, 0.370, "0.532 Anchor\n(0.532 -> 0.370)", (0.502, 0.349), "#DC2626"),
+        (0.508, 0.403, "S21 v2 (0.508 -> 0.403)\nBest Private (#84-#88, Top 1.2%!)\nIndependent Zero-NIST", (0.478, 0.415), "#059669"),
+        (0.508, 0.395, "S33b (0.508 -> 0.395)\n#148-#153 Adaptive R1", (0.454, 0.394), "#0284C7"),
+        (0.525, 0.393, "S54-T2 (0.525 -> 0.393)\n#163-#165 BioNP 37->25\n(+0.023 vs 0.532!)", (0.520, 0.410), "#7C3AED"),
+        (0.537, 0.382, "Wave-2 P3 SafePlus\n(0.537 -> 0.382, #325-#362 Silver!)\nL3B=OFF beat P4/P2 (0.381)", (0.517, 0.348), "#D97706"),
+        (0.532, 0.370, "0.532 Anchor\n(0.532 -> 0.370)", (0.483, 0.353), "#DC2626"),
     ]
     for x, y, txt, (tx, ty), col in annots:
+        rad_v = -0.10 if col == "#DC2626" else 0.12
         ax.annotate(
             txt, xy=(x, y), xytext=(tx, ty),
-            fontsize=8.2, fontweight="bold", color="#0F172A",
+            fontsize=8.0, fontweight="bold", color="#0F172A",
             bbox=dict(boxstyle="round,pad=0.35", fc="#FFFFFF", ec=col, lw=1.4, alpha=0.95),
-            arrowprops=dict(arrowstyle="-|>", color=col, lw=1.4, connectionstyle="arc3,rad=0.12"),
+            arrowprops=dict(arrowstyle="-|>", color=col, lw=1.4, connectionstyle=f"arc3,rad={rad_v}"),
             zorder=7,
         )
 
-    ax.set_xlim(0.441, 0.546)
-    ax.set_ylim(0.344, 0.456)
-    ax.set_xlabel("Public Leaderboard MRR@25  (~125 molecules, 1 Rank-1 flip = +/-0.008)", fontsize=10.5, fontweight="bold", color="#1E293B", labelpad=8)
+    ax.set_xlim(0.441, 0.547)
+    ax.set_ylim(0.344, 0.448)
+    ax.set_xlabel("Public Leaderboard MRR@25  (~125 molecules, 1 Rank-1 flip ~ +/-0.008)", fontsize=10.5, fontweight="bold", color="#1E293B", labelpad=8)
     ax.set_ylabel("Private Leaderboard MRR@25  (~275 hidden timsTOF NPs)", fontsize=10.5, fontweight="bold", color="#1E293B", labelpad=8)
-    ax.set_title("CASMI 2026 All 50 Submissions: Public Overfitting vs Private Generalization", fontsize=13.5, fontweight="bold", color="#0F172A", pad=12)
+    ax.set_title("CASMI 2026 All 50 Submissions: Public Overfitting vs Private Generalization (N=7,276)", fontsize=13.0, fontweight="bold", color="#0F172A", pad=12)
     ax.legend(loc="lower left", fontsize=8.0, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", framealpha=0.95)
     plt.tight_layout()
     fig.savefig(OUT / "fig1_public_vs_private_shakeup.png")
@@ -235,8 +237,8 @@ def make_fig3():
     g_bg = FancyBboxPatch((0.02, 0.44), 0.96, 0.45, boxstyle="round,pad=0.01,rounding_size=0.02",
                           facecolor="#FFFBEB", edgecolor="#D97706", linewidth=2.0, zorder=1)
     ax.add_patch(g_bg)
-    ax.text(0.04, 0.862, "GOLD-MEDAL PARADIGM (Private LB: 0.44 - 0.509 | Independent & Zero Public-Stack Anchoring)",
-            ha="left", va="center", fontsize=10.8, fontweight="bold", color="#92400E", zorder=2)
+    ax.text(0.04, 0.862, "GOLD-MEDAL PARADIGM (Private LB: 0.433 - 0.509, Top 24 | Independent & Zero Public-Stack Anchoring)",
+            ha="left", va="center", fontsize=10.4, fontweight="bold", color="#92400E", zorder=2)
 
     box(ax, 0.04, 0.52, 0.20, 0.28, "Pillar 1: Data Flywheel",
         "Retrain Pos+Neg timsTOF\nForward Simulator (GLACIER)\n-> Simulate 3M - 29M Spectra\nover 1M - 6M Unseen NPs!\n(+0.084 single jump in #12)",
@@ -303,18 +305,18 @@ def make_fig4():
 
     # LEFT: 3 Question Classes + Dedup
     ax1.set_xlim(0, 1); ax1.set_ylim(0, 1); ax1.axis("off")
-    ax1.text(0.50, 0.93, "A. Three Molecule Classes (What Is Actually Hard?)",
+    ax1.text(0.50, 0.93, "A. Three Molecule Classes (Community Est., #74)",
              ha="center", va="center", fontsize=11, fontweight="bold", color="#1E293B")
 
-    box(ax1, 0.04, 0.66, 0.92, 0.20, "Class 1: Open-Book Match (~16% of Test)",
+    box(ax1, 0.04, 0.66, 0.92, 0.20, "Class 1: Open-Book Match (Est. ~16%)",
         "Reference spectrum exists in library -> High spectral cosine / entropy wins.\nTrap: Library isomer lookalikes & Public-125 overfitting on popularity.",
         fc="#ECFDF5", ec="#059669", title_color="#065F46", title_fs=9.8, body_fs=8.4)
 
-    box(ax1, 0.04, 0.39, 0.92, 0.22, "Class 2: Known Structure, No Reference Spectrum (~45% of Test)",
+    box(ax1, 0.04, 0.39, 0.92, 0.22, "Class 2: Known Structure, No Reference Spectrum (Est. ~45%)",
         "Molecule exists in PubChem/COCONUT, never measured by MS/MS.\nKey Levers: 100M PubChem lookup + RDKit (RemoveStereo -> Tautomer)\nreclaims 52.5% duplicate slots + Forward/Axial Isomer Rerankers!",
         fc="#EFF6FF", ec="#2563EB", title_color="#1E3A8A", title_fs=9.8, body_fs=8.3)
 
-    box(ax1, 0.04, 0.10, 0.92, 0.23, "Class 3: Truly Novel Natural Product (~39% of Test)",
+    box(ax1, 0.04, 0.10, 0.92, 0.23, "Class 3: Truly Novel Natural Product (Est. ~39%)",
         "Structure does NOT exist in PubChem OR COCONUT (0% DB recall!).\nKey Levers: End-to-end Spectrum->SMILES (#2: +0.069 pure C3 MRR!),\nAnalog-Seeded 1-Step Edits & BRICS Recombination (#3, #16, #23).",
         fc="#FEF3C7", ec="#D97706", title_color="#92400E", title_fs=9.8, body_fs=8.3)
 

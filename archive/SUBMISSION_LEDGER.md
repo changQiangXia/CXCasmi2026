@@ -1,7 +1,7 @@
 # Complete Kaggle Submission Ledger (All 50 Scored Submissions)
 
 > **Competition**: Enveda CASMI 2026 (`enveda-CASMI26-molecule-id-mass-spectra`) | **Team**: `CHEN Xiang` | **Metric**: MRR@25
-> **Final Private LB Benchmark Reference**: `#1 MarvinTMB = 0.509`, Gold cutoff (`#15`) = `0.443`, Silver (`#50/#100`) = `0.413 / 0.401`, Bronze (`#200`) = `0.388`, Public `0.532` Anchor = **`0.370`** (Rank `#1,200–1,975`), Our Final Official Standing = **Rank `#372` (`0.381`)** out of `7,400+` teams (`3,000+` ranked). Our **unselected Private LB peaks** reached **`0.403`** (`S21 v2`, ~Rank `#85` Silver!), **`0.395`** (`S33b`), **`0.394`** (`S20a`), and **`0.393`** (`S54-T2`).
+> **Final Private LB Benchmark Reference (Exact Official `N = 7,276` Ranked Teams, `7,425` pre-cleanup)**: `#1 MarvinTMB = 0.509`, **Gold cutoff (`#24`) = `0.433`** (`#15 = 0.443`), **Silver cutoff (`#363`, Top 5%) = `0.381`**, **Bronze cutoff (`#727`, Top 10%) = `0.374`**, Public `0.532` Anchor = **`0.370`** (`857` teams tied at `#1,126–#1,982`). Our Official Final Standing = **Rank `#372 / 7,276` (Top `5.11%`, Bronze Medal, `0.381`)** — just 9 spots shy of Silver (`#363`). Our **unselected Private LB peaks** reached **`0.403`** (`S21 v2`, `#84–#88` Top `1.2%` High Silver!), **`0.395`** (`S33b`, `#148–#153`), **`0.394`** (`S20a`, `#154–#162`), **`0.393`** (`S54-T2`, `#163–#165`), and **`0.382`** (`P3 SafePlus`, `#325–#362` Silver!).
 
 Machine-readable CSV: [`SUBMISSION_LEDGER.csv`](SUBMISSION_LEDGER.csv)
 

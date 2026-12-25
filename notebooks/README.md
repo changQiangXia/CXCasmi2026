@@ -4,7 +4,7 @@ This directory preserves **13 milestone Kaggle submission notebooks** (each `< 1
 
 | Notebook File | Kaggle Ref | Date (UTC) | Public LB | Private LB | Δ vs `0.532` Priv (`0.370`) | Role & Architectural Highlights |
 |---|---|---|---:|---:|---:|---|
-| [`casmi26-s21-s19-top12-xphys.ipynb`](casmi26-s21-s19-top12-xphys.ipynb) | `59458787` | `2026-12-06` | `0.508` | **`0.403`** | **`+0.033`** | **All-time #1 Private LB (~Rank #85 Silver!)** — Independent `S20a + 2x S20-XPhys-Fwd384` (20ch Zero-NIST) NOT anchored to `0.532`! |
+| [`casmi26-s21-s19-top12-xphys.ipynb`](casmi26-s21-s19-top12-xphys.ipynb) | `59458787` | `2026-12-06` | `0.508` | **`0.403`** | **`+0.033`** | **All-time #1 Private LB (`#84–#88` / `7,276`, Top `1.2%` High Silver!)** — Independent `S20a + 2x S20-XPhys-Fwd384` (20ch Zero-NIST) NOT anchored to `0.532`! |
 | [`casmi26-s33b-pure0531-adaptive-r1.ipynb`](casmi26-s33b-pure0531-adaptive-r1.ipynb) | `59564096` | `2026-12-08` | `0.508` | **`0.395`** | **`+0.025`** | **#2 Private LB** — Standalone downstream `D2 + DNX` Adaptive R1 on `S28b 0.531` |
 | [`casmi26-s20a-s19-top12.ipynb`](casmi26-s20a-s19-top12.ipynb) | `59456704` | `2026-12-06` | `0.501` | **`0.394`** | **`+0.024`** | **#3 Private LB** — Independent `S12b + S18a Spec-Long + S19-H1P 80k` + top-12 neighbors |
 | [`casmi26-s54t2-0532-8m-s55s56-4pr1.ipynb`](casmi26-s54t2-0532-8m-s55s56-4pr1.ipynb) | `59830977` | `2026-12-13` | `0.525` | **`0.393`** | **`+0.023`** | **#4 Private LB (Best on `0.532` base!)** — `BioNP 37→25` 8-Judge (`+S55 +S56-v2`) + full `R2–25` re-ranking + 4P R1 |

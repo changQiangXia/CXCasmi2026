@@ -49,10 +49,14 @@ venv/
 .env.*
 kaggle.json
 access_token
+*access_token*
 *.pem
 *.key
-*secret*
-*token*
+*.secret
+*.token
+secrets.json
+secrets.yaml
+secrets.yml
 
 # Raw local folders if someone drops them in
 data/
