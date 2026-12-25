@@ -1,0 +1,317 @@
+[
+  {
+    "rank": "1",
+    "team": "MarvinTMB",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/1st-place-principled-engineering-is-all-you-need"
+  },
+  {
+    "rank": "2",
+    "team": "Ignis in Specu",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/2nd-place-an-end-to-end-spectrum-to-smiles-model"
+  },
+  {
+    "rank": "3",
+    "team": "Camaro",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/3rd-place-solution"
+  },
+  {
+    "rank": "4",
+    "team": "Jensen's mole(cule)s",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/casmi-2026-4th-place-solution"
+  },
+  {
+    "rank": "6",
+    "team": "Kamil Machalica",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/25-guesses-two-final-picks-6th-place"
+  },
+  {
+    "rank": "8",
+    "team": "DrHB",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/8th-place-solution-i-became-a-kaggle-grandmaster"
+  },
+  {
+    "rank": "11",
+    "team": "ShunkiKyoya",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/11th-place-solution-public-4528th-private-11th"
+  },
+  {
+    "rank": "12",
+    "team": "deanodotdotdot",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/12th-place-solution-dreams-glacier-and-the-bitter"
+  },
+  {
+    "rank": "16",
+    "team": "24/365",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/16th-place-solution-gold-retrieve-generate-r"
+  },
+  {
+    "rank": "18",
+    "team": "\u8d5e\u7f8e\u611a\u8005",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/18th-place-solution-forward-models-peak-level-r"
+  },
+  {
+    "rank": "19",
+    "team": "aleksandr3312",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/19th-place-a-graph-network-that-predicts-a-spectr"
+  },
+  {
+    "rank": "23",
+    "team": "N",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/23rd-place-in-casmi-2026-with-our-own-pipeline-for"
+  },
+  {
+    "rank": "24",
+    "team": "CHU1PC",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/24th-place-solution-gold-family-validation-and-wh"
+  },
+  {
+    "rank": "33",
+    "team": "Oikantik Basu",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/missing-isomers-and-public-private-mrr"
+  },
+  {
+    "rank": "36",
+    "team": "Oleksandr Parfionov",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/36th-with-gold-in-hand-what-270-submissions-say-a"
+  },
+  {
+    "rank": "40",
+    "team": "Deniz \u00d6zayd\u0131n",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/40th-place-solution-spectrometers-reverse-models"
+  },
+  {
+    "rank": "42",
+    "team": "istinetz",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/42nd-place-de-novo-engine"
+  },
+  {
+    "rank": "56",
+    "team": "pjmathematician",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/pj-envada-casmi"
+  },
+  {
+    "rank": "57",
+    "team": "ASH",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/59th-place-likelihoods-not-rankers"
+  },
+  {
+    "rank": "58",
+    "team": "Dmitrii Khizbullin",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/58th-place-silver-an-independent-cascade-ranker"
+  },
+  {
+    "rank": "61",
+    "team": "Mater Tow",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/63rd-place-how-good-was-our-cv-0-962-correlatio"
+  },
+  {
+    "rank": "65",
+    "team": "Roberto Manea",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/fragments-over-fame-67th-place-built-from-scratc"
+  },
+  {
+    "rank": "74",
+    "team": "Hawksartelier",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/public-0-510-to-private-76-0-406-mass-spec-phy"
+  },
+  {
+    "rank": "77",
+    "team": "ianchute",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/79-gnps-learned-blend"
+  },
+  {
+    "rank": "83",
+    "team": "Artem1410",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/85th-place-reranking-isomers-and-the-final-pick"
+  },
+  {
+    "rank": "84",
+    "team": "Jake & James Weatherhead",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/public-113-private-86-silver-27-pure-spec"
+  },
+  {
+    "rank": "102",
+    "team": "Ali & Elias",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/104th-place-retrieval-candidate-generation-and-a"
+  },
+  {
+    "rank": "103",
+    "team": "N.MASA",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/103rd-place-silver-medal-solution-fingerprints"
+  },
+  {
+    "rank": "110",
+    "team": "Rohan Jangam",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/25-guesses-and-a-silver-medal-at-casmi-2026"
+  },
+  {
+    "rank": "119",
+    "team": "Ravi Singh",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/CASMI-2026-RAVI-SINGH"
+  },
+  {
+    "rank": "129",
+    "team": "Rakso doesn't play",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/129th-place-solution"
+  },
+  {
+    "rank": "146",
+    "team": "Harveen Singh Chadha",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/0-418-private-0-508-public-optimized-solution"
+  },
+  {
+    "rank": "154",
+    "team": "Hidemasa Oda",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/154th-place-solution-re-ranking-on-top-of-the-pub"
+  },
+  {
+    "rank": "157",
+    "team": "Beisenbek Nurassyl [dsmlkz]",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/159th-place-a-learned-rank-1-judge-on-top-of-the"
+  },
+  {
+    "rank": "214",
+    "team": "MXlop",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/casmi26-214th-silver-clean-room-multi-physics"
+  },
+  {
+    "rank": "231",
+    "team": "Emre Cirak",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/guarded-re-ranking-on-the-public-six-scorer-stack"
+  },
+  {
+    "rank": "238",
+    "team": "Yuki_ARL",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/238th-place-silver-solution"
+  },
+  {
+    "rank": "249",
+    "team": "Nguy\u1ec5n H\u1eefu C\u00f4ng",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/257th-place-silver-medal-solution-enveda-cas"
+  },
+  {
+    "rank": "253",
+    "team": "Arturo Guti\u00e9rrez Aguilar",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/261st-place-one-rank-1-swap-the-public-lb-scored"
+  },
+  {
+    "rank": "266",
+    "team": "iketatsu",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/266th-place-solution-w3-specmol-reranking-with"
+  },
+  {
+    "rank": "285",
+    "team": "\u7121\u6575",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/293rd-place-three-isomer-swap-cells-0-000-public"
+  },
+  {
+    "rank": "286",
+    "team": "unibody",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/294th-place-91-submissions-later-our-best-priva"
+  },
+  {
+    "rank": "296",
+    "team": "ADITYA RAVI",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/when-to-change-the-first-guess"
+  },
+  {
+    "rank": "341",
+    "team": "vukpetar",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/350th-place-solution"
+  },
+  {
+    "rank": "358",
+    "team": "Mr.Liang",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/358th-place-silver-agent-driven-scientific-iter"
+  },
+  {
+    "rank": "365",
+    "team": "Lorenzo Pedrini",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/identifying-unknown-molecules-from-mass-spectra-f"
+  },
+  {
+    "rank": "449",
+    "team": "Never gonna give you GOLD",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/449th-place-bronze-candidate-coverage-and-rank"
+  },
+  {
+    "rank": "456",
+    "team": "Trust yourself",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/472nd-place-88th-on-public-a-shake-up-that-reve"
+  },
+  {
+    "rank": "462",
+    "team": "quietseong",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/a-data-science-retrospective-on-enveda-casmi-2026"
+  },
+  {
+    "rank": "473",
+    "team": "umizora",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/473th-place-enveda-casmi-2026-solution-report"
+  },
+  {
+    "rank": "477",
+    "team": "Kirderf",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/enveda-casmi-2026-solution-write-up-top-7"
+  },
+  {
+    "rank": "482",
+    "team": "Rohan Alex Bimal",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/enveda-casmi-2026-rank-482-7275-top-7"
+  },
+  {
+    "rank": "591",
+    "team": "Hack2Publish",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/591st-place-rank-1-swaps-backed-by-independent-sp"
+  },
+  {
+    "rank": "626",
+    "team": "Eesh saxena",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/626th-bronze-same-public-score-as-786-copies-0"
+  },
+  {
+    "rank": "648",
+    "team": "Abdullokh Abdukodirov",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/e006-4dag-rrkm-5090-timstof-murcko-0382"
+  },
+  {
+    "rank": "649",
+    "team": "Shivam",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/my-casmi26-learnings-and-progress"
+  },
+  {
+    "rank": "712",
+    "team": "Mahzaib",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/1-712th-place-bronze-medal-custom-orthogonal-n"
+  },
+  {
+    "rank": "714",
+    "team": "Turhan TAS",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/744th-place-judging-changes-without-the-leaderboa"
+  },
+  {
+    "rank": "1602",
+    "team": "EMZ",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/pre-registered-validation-vs-leaderboard-tuning-1"
+  },
+  {
+    "rank": "1756",
+    "team": "Nguy\u1ec5n Thanh Ho\u00e0ng",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/my-first-kaggle-competition-casmi26-what-i-lear"
+  },
+  {
+    "rank": "2374",
+    "team": "Mohammed Hasan Abdullah",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/public-lb-was-a-4x-magnifying-glass-17-submission"
+  },
+  {
+    "rank": "2381",
+    "team": "AdityaChauhanx",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/rank-2381-my-own-pipeline-then-the-public-front"
+  },
+  {
+    "rank": "4711",
+    "team": "Edwin Hauwert M.Sc.",
+    "writeup_url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/casper-the-neural-network-to-go-from-measurement"
+  }
+]
