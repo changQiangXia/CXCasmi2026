@@ -33,13 +33,17 @@
 
 ## 3. Architecture at a Glance: Our System vs Gold-Medal Blueprint
 
+### Our 13-Day Exploration Trajectory (7 Phases, All 50 Submissions)
+![Our 13-Day Exploration Trajectory](assets/diagrams/fig5_our_exploration_roadmap.png)
+*Figure 2: Chronological Public vs Private evolution across our 7 exploration phases (`Dec 2 → Dec 14`), highlighting the two decisive strategic forks (Dec 7 pivot from independent `S21 v2 = 0.403` onto `0.531/0.532`; Dec 14 retreat from `S54 37→25 = 0.393` to pure-`0.532` R1-only). Full phase-by-phase breakdown in [`archive/OUR_EXPLORATION_ROADMAP.md`](archive/OUR_EXPLORATION_ROADMAP.md).*
+
 ### Our Final Wave-2 Pipeline (`P3 SafePlus`)
 ![Our Final Wave-2 Architecture](assets/diagrams/fig2_our_wave2_architecture.png)
-*Figure 2: Our fail-closed Wave-2 inference stack. We kept the `0.532` base intact, expanded candidates with 12 natural products from `BioNP-547k`, calibrated mass drift automatically, and let 3 independent zero-leak neural families (`V12+V14`, `S56-v2`, `S38`) vote on Rank-1/Rank-2 rescues with strict physical guards and zero runtime errors.*
+*Figure 3: Our fail-closed Wave-2 inference stack. We kept the `0.532` base intact, expanded candidates with 12 natural products from `BioNP-547k`, calibrated mass drift automatically, and let 3 independent zero-leak neural families (`V12+V14`, `S56-v2`, `S38`) vote on Rank-1/Rank-2 rescues with strict physical guards and zero runtime errors.*
 
 ### Why Gold Medalists Hit `0.45–0.51` While Public-Stack Overlays Plateaued at `0.37–0.39`
 ![Gold-Medal Architecture vs Public-Stack Overlay](assets/diagrams/fig3_gold_vs_ours_architecture.png)
-*Figure 3: Architectural gap between Gold medalists (top) and public-stack overlays (bottom). Gold teams won on 4 fundamental pillars: (1) retraining forward simulators to generate **3M–29M synthetic spectra** over millions of unseen natural products, (2) 100M PubChem lookup + true **Class-3 de novo / fragment-recombination** generation, (3) **peak-level axial (`Candidate × Peak`) and 80ch pairwise rerankers** to break the 94% isomer wall, and (4) strict independence from the overfitted `0.532` public stack.*
+*Figure 4: Architectural gap between Gold medalists (top) and public-stack overlays (bottom). Gold teams won on 4 fundamental pillars: (1) retraining forward simulators to generate **3M–29M synthetic spectra** over millions of unseen natural products, (2) 100M PubChem lookup + true **Class-3 de novo / fragment-recombination** generation, (3) **peak-level axial (`Candidate × Peak`) and 80ch pairwise rerankers** to break the 94% isomer wall, and (4) strict independence from the overfitted `0.532` public stack.*
 
 ---
 
@@ -47,6 +51,7 @@
 
 | Path | What's Inside |
 |---|---|
+| **[`archive/OUR_EXPLORATION_ROADMAP.md`](archive/OUR_EXPLORATION_ROADMAP.md)** | Chronological 7-phase breakdown of our 13-day exploration journey (`Dec 2 → Dec 14`), hypotheses, dead-ends, and the two decisive forks. |
 | **[`archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md`](archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md)** | Full plain-language forensic post-mortem of all 50 submissions + 4-step Gold roadmap. |
 | **[`writeups/TOP_SOLUTIONS_SYNTHESIS.md`](writeups/TOP_SOLUTIONS_SYNTHESIS.md)** | Deep cross-team synthesis of **19 published top solutions (`#1`–`#24` Gold + key Silver shakeup/de-novo reports)**, plus per-team notes ([`writeups/notes/`](writeups/notes/)) and verbatim raw write-ups ([`writeups/raw/`](writeups/raw/)). |
 | **[`archive/PLAYBOOKS.md`](archive/PLAYBOOKS.md)** | Reusable playbooks: LC-MS/MS physics, anti-shakeup validation, fail-closed Kaggle T4 ops, and Human + Multi-Agent (`Gemini + Codex`) red-team workflows. |

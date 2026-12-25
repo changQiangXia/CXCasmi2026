@@ -33,15 +33,20 @@
 
 ## 三、一图看懂两套架构：我们的终局系统 vs 金牌军团系统
 
+### 0. 我们 13 天是怎么一步步走过来的？（7 阶段探索路线图）
+
+![Our 13-Day Exploration Trajectory](assets/diagrams/fig5_our_exploration_roadmap.png)
+*图 2：我方 13 天 7 个阶段完整探索轨迹（上：50 发提交的公私榜时间演化；下：阶段跃迁与两个命运分岔口）。逐阶段完整复盘详见 **[`archive/OUR_EXPLORATION_ROADMAP.md`](archive/OUR_EXPLORATION_ROADMAP.md)**。*
+
 ### 1. 我们终局 Wave 2 (`P3 SafePlus`) 是怎么跑的？
 
 ![Our Final Wave-2 Architecture](assets/diagrams/fig2_our_wave2_architecture.png)
-*图 2：我方 Wave-2 推理架构。核心思想是“不破坏原 `0.532` 底座、在外面包一层零泄漏的独立审稿团”：先用双塔模型从 54.7 万天然产物库捞出 12 个新候选拼成 37 候选池，再让 **3 个完全独立的新模型家族**（正演图网络 `V12+V14`、峰-原子交叉注意力 `S56-v2`、双塔 `S38`）一起投票，只有大家意见高度一致、且通过质谱漂移校准与酸碱物理守卫时，才敢把新候选推到第 1 名或第 2 名；如果超时或出错就原子回退 `0.532`，做到零报错。*
+*图 3：我方 Wave-2 推理架构。核心思想是“不破坏原 `0.532` 底座、在外面包一层零泄漏的独立审稿团”：先用双塔模型从 54.7 万天然产物库捞出 12 个新候选拼成 37 候选池，再让 **3 个完全独立的新模型家族**（正演图网络 `V12+V14`、峰-原子交叉注意力 `S56-v2`、双塔 `S38`）一起投票，只有大家意见高度一致、且通过质谱漂移校准与酸碱物理守卫时，才敢把新候选推到第 1 名或第 2 名；如果超时或出错就原子回退 `0.532`，做到零报错。*
 
 ### 2. 为什么金牌选手能冲到 `0.45–0.51`，而公共底座系卡在 `0.37–0.39`？
 
 ![Gold-Medal Architecture vs Public-Stack Overlay](assets/diagrams/fig3_gold_vs_ours_architecture.png)
-*图 3：金牌架构（上半区）与公共底座叠加路线（下半区）的本质代差。金牌队并不是靠更复杂的后处理规则，而是抓住了四个根本杠杆：① 用自训“虚拟质谱仪”给 600 万天然产物刷出 **300 万–2,900 万张模拟谱图**喂大新模型；② 查近亿级 PubChem + 真正能**凭空写出库外新分子**的生成/重组引擎；③ 精确到单峰对单峰的**二维轴向精排**专破同分异构体难题；④ 彻底不碰 `0.532` 公共栈、坚决不被 125 题公榜带节奏。*
+*图 4：金牌架构（上半区）与公共底座叠加路线（下半区）的本质代差。金牌队并不是靠更复杂的后处理规则，而是抓住了四个根本杠杆：① 用自训“虚拟质谱仪”给 600 万天然产物刷出 **300 万–2,900 万张模拟谱图**喂大新模型；② 查近亿级 PubChem + 真正能**凭空写出库外新分子**的生成/重组引擎；③ 精确到单峰对单峰的**二维轴向精排**专破同分异构体难题；④ 彻底不碰 `0.532` 公共栈、坚决不被 125 题公榜带节奏。*
 
 ---
 
@@ -49,7 +54,8 @@
 
 | 目录 / 文件 | 里面有什么（大白话说明） |
 |---|---|
-| **[`archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md`](archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md)** | **最值得先读的复盘**：讲清楚全部 50 次提交怎么从 `0.403` 走到 `0.382`，复盘 2 个最贵弯路和 3 个做对的决定，以及“重打一次怎么冲金牌”。 |
+| **[`archive/OUR_EXPLORATION_ROADMAP.md`](archive/OUR_EXPLORATION_ROADMAP.md)** | **我方 13 天 7 阶段完整探索路线图**：按时间线逐阶段讲清楚每次为什么这么做、做了什么、公私榜怎么走，以及 12/07 和 12/14 两个关键分岔口。 |
+| **[`archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md`](archive/POSTMORTEM_PUBLIC_VS_PRIVATE.md)** | **公私榜深度复盘**：剖析 125 题公榜过拟合真相、两大遗憾与终局做对的事，以及“重打一次怎么冲金牌”。 |
 | **[`writeups/TOP_SOLUTIONS_SYNTHESIS.md`](writeups/TOP_SOLUTIONS_SYNTHESIS.md)** | **19 篇顶队方案总综述**：逐字抓取了 #1–#24 全部已公开金牌 + 6 篇高赞银牌震荡贴，提炼出 6 大决胜秘密并与我方逐项对比。逐队精读见 [`writeups/notes/`](writeups/notes/)，原文见 [`writeups/raw/`](writeups/raw/)。 |
 | **[`archive/PLAYBOOKS.md`](archive/PLAYBOOKS.md)** | **跨赛可复用实战手册**：质谱物理避坑、防公榜过拟合验证、Kaggle T4 防超时工程清单、人类 + 双 AI (`Gemini + Codex`) 协作法则。 |
 | **[`archive/SUBMISSION_LEDGER.md`](archive/SUBMISSION_LEDGER.md)** & **[`.csv`](archive/SUBMISSION_LEDGER.csv)** | **50 发提交全量账本**：每一次提交的日期、Ref、公榜、私榜、跳水幅度、版本说明一键可查。 |

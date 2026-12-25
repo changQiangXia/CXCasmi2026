@@ -33,7 +33,7 @@ Machine-readable CSV: [`SUBMISSION_LEDGER.csv`](SUBMISSION_LEDGER.csv)
 | 2 | `2026-12-02 22:14` | `59272887` | Day-1 Rank5/GBM Baselines (Dec 2) | 0.510 | **0.366** | -0.144 | -0.004 | #34 | rank5 head preservation plus neutral-loss tail reranking, rank1 and candidate set preserved |
 | 3 | `2026-12-02 23:04` | `59274025` | Day-1 Rank5/GBM Baselines (Dec 2) | 0.502 | **0.362** | -0.140 | -0.008 | #40 | rank5 head preservation plus Engine-2 GBM depth 7 |
 | 4 | `2026-12-02 23:54` | `59275299` | Day-1 Rank5/GBM Baselines (Dec 2) | 0.503 | **0.363** | -0.140 | -0.007 | #39 | rank5 plus both Engine-2 GBM families at depth 7 |
-| 5 | `2026-12-03 17:54` | `59313169` | S34-S37 Pure0531+V12/V14 (Dec 9-10) | 0.521 | **0.363** | -0.158 | -0.007 | #38 | Public 0.521 AS355 control anchor (kozykappa verbatim) |
+| 5 | `2026-12-03 17:54` | `59313169` | S1-S4 Early DreaMS/BioPrior (Dec 3) | 0.521 | **0.363** | -0.158 | -0.007 | #38 | Public 0.521 AS355 control anchor (kozykappa verbatim) |
 | 6 | `2026-12-03 19:25` | `59315657` | S1-S4 Early DreaMS/BioPrior (Dec 3) | 0.523 | **0.377** | -0.146 | +0.007 | #22 | S1-v2 Pure-MS2 Unlocked-FRNet + Top10-Frechet + TailLock(11-25) + T5-Analog |
 | 7 | `2026-12-03 19:25` | `59315667` | S1-S4 Early DreaMS/BioPrior (Dec 3) | 0.524 | **0.380** | -0.144 | +0.010 | #16 | S2-v2 5fold-DreaMS-v2 + Gated-BioPrior + 3Fam-Frechet + TailLock(11-25) + T5-Analog |
 | 8 | `2026-12-03 22:07` | `59319574` | S1-S4 Early DreaMS/BioPrior (Dec 3) | 0.507 | **0.382** | -0.125 | +0.012 | #12 | S3-v3 Super0521(N1) + 5fold-DreaMS-v3(0.912AUC)+v2 + NP1500-L1 + GatedBio + Top100-Rescue + Dedup |

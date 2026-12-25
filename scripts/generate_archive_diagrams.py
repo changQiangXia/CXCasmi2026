@@ -382,10 +382,136 @@ def make_fig4():
     plt.close(fig)
 
 
+# ==============================================================================
+# FIGURE 5: Our 13-Day Exploration Trajectory (7 Phases, All 50 Submissions)
+# ==============================================================================
+def make_fig5():
+    rows = list(csv.DictReader((ROOT / "archive/SUBMISSION_LEDGER.csv").open()))
+    xs = np.array([int(r["idx"]) for r in rows])
+    pubs = np.array([float(r["public_lb"]) for r in rows])
+    privs = np.array([float(r["private_lb"]) for r in rows])
+
+    fig = plt.figure(figsize=(14.0, 8.6))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.35, 0.95], hspace=0.28)
+    ax = fig.add_subplot(gs[0])
+    ax_flow = fig.add_subplot(gs[1])
+
+    # ---- TOP PANEL: Chronological Public vs Private Dual-Curve across 7 Phases ----
+    ax.set_facecolor("#F8FAFC")
+    ax.grid(True, linestyle="--", alpha=0.45, color="#CBD5E1", zorder=1)
+
+    # Exact submission idx spans from SUBMISSION_LEDGER.csv:
+    # Check phases cleanly by idx:
+    # P1 (1-9): Dec 2-3 Early Baselines & S1-S4
+    # P2 (10-16): Dec 4-5 Wave 5-7 FLARE & S12b (0.526)
+    # P3 (17-20): Dec 5-6 Wave 8-9 FIORA Detour
+    # P4 (21-22): Dec 6 Independent Peak (S20a 0.394 -> S21 v2 0.403!)
+    # P5 (23-35): Dec 7-10 Pivot to 0.531 Base (S28-S37, incl. S33b 0.395)
+    # P6 (36-45): Dec 12-13 0.532 Anchor + S52 + S54 BioNP 37->25 (T2 0.393!)
+    # P7 (46-50): Dec 14 Wave 1 & Wave 2 Pure-0.532 Overlays (P3 0.537 -> 0.382)
+    phases = [
+        (0.5, 9.5,  "P1: Dec 2-3\nBaselines & S1-S4", "#E2E8F0", "#475569", 0.558),
+        (9.5, 17.5, "P2: Dec 4-5\nFLARE & S12b", "#DBEAFE", "#1D4ED8", 0.558),
+        (17.5, 21.5,"P3: Dec 5-6\nFIORA", "#FEE2E2", "#B91C1C", 0.558),
+        (21.5, 23.5,"P4: Dec 6\nS21!", "#D1FAE5", "#047857", 0.540),
+        (23.5, 35.5,"P5: Dec 7-10\n0.531 Pivot (S28-S37)", "#FEF3C7", "#B45309", 0.558),
+        (35.5, 45.5,"P6: Dec 12-13\n0.532 + S54 37->25", "#EDE9FE", "#6D28D9", 0.558),
+        (45.5, 50.8,"P7: Dec 14\nWave 1-2", "#FFEDD5", "#C2410C", 0.558),
+    ]
+    for x0, x1, lbl, bgc, tc, ly in phases:
+        ax.axvspan(x0, x1, color=bgc, alpha=0.45, zorder=0)
+        ax.text((x0 + x1) / 2, ly, lbl, ha="center", va="top", fontsize=7.5, fontweight="bold", color=tc, zorder=3)
+
+    # Plot curves
+    ax.plot(xs, pubs, color="#EA580C", lw=2.0, ls="--", marker="o", markersize=4.5, alpha=0.88,
+            label="Public LB MRR@25 (~125 mols)", zorder=4)
+    ax.plot(xs, privs, color="#059669", lw=2.5, ls="-", marker="D", markersize=5.0, alpha=0.95,
+            label="Private LB MRR@25 (~275 mols)", zorder=5)
+
+    # Reference horizontal lines
+    ax.axhline(0.381, color="#475569", lw=1.2, ls=":", alpha=0.85, zorder=2)
+    ax.text(1.0, 0.3835, "Silver Cutoff (#363): 0.381", fontsize=7.6, fontweight="bold", color="#475569")
+    ax.axhline(0.370, color="#DC2626", lw=1.1, ls="-.", alpha=0.75, zorder=2)
+    ax.text(50.3, 0.358, "Public 0.532 Cliff: 0.370 (#1,126-#1,982)", fontsize=7.6, fontweight="bold", color="#DC2626", ha="right")
+
+    # Key milestone callouts on exact submission indices
+    by_ref = {int(r["ref"]): (int(r["idx"]), float(r["public_lb"]), float(r["private_lb"])) for r in rows}
+    callouts = [
+        (59377946, "priv", "S12b\n0.526->0.382", (12.0, 0.415), "#1D4ED8"),
+        (59458787, "priv", "S21 v2 (Peak!)\n0.508->0.403\n(#84-#88 Silver)", (21.5, 0.440), "#047857"),
+        (59564096, "priv", "S33b\n0.508->0.395", (29.8, 0.430), "#B45309"),
+        (59741605, "priv", "0.532 Anchor\n0.532->0.370", (35.5, 0.335), "#DC2626"),
+        (59830977, "priv", "S54-T2 (37->25)\n0.525->0.393", (41.2, 0.432), "#6D28D9"),
+        (59873884, "pub",  "Wave-2 P3\n0.537->0.382", (47.8, 0.482), "#C2410C"),
+    ]
+    for ref, which, txt, (tx, ty), col in callouts:
+        ix, pu, pr = by_ref[ref]
+        yv = pr if which == "priv" else pu
+        ax.annotate(
+            txt, xy=(ix, yv), xytext=(tx, ty),
+            fontsize=7.6, fontweight="bold", color="#0F172A", ha="center",
+            bbox=dict(boxstyle="round,pad=0.28", fc="#FFFFFF", ec=col, lw=1.3, alpha=0.95),
+            arrowprops=dict(arrowstyle="-|>", color=col, lw=1.3, connectionstyle="arc3,rad=0.10"),
+            zorder=7,
+        )
+
+    ax.set_xlim(0.5, 51.0)
+    ax.set_ylim(0.322, 0.565)
+    ax.set_xlabel("Chronological Submission Index (#1 on Dec 2  --->  #50 on Dec 14, 2026)", fontsize=9.8, fontweight="bold", color="#1E293B")
+    ax.set_ylabel("MRR@25 Score", fontsize=9.8, fontweight="bold", color="#1E293B")
+    ax.set_title("Our 13-Day Exploration Trajectory: Chronological Public vs Private LB Evolution (All 50 Submissions)",
+                 fontsize=13.0, fontweight="bold", color="#0F172A", pad=10)
+    ax.legend(loc="lower left", fontsize=8.5, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", framealpha=0.95)
+
+    # ---- BOTTOM PANEL: 7-Phase Strategic Evolution & Two Crucial Forks ----
+    ax_flow.set_xlim(0, 1)
+    ax_flow.set_ylim(0, 1)
+    ax_flow.axis("off")
+    ax_flow.text(0.50, 0.94, "Strategic Evolution & Key Decision Forks Across the 7 Exploration Phases",
+                 ha="center", va="center", fontsize=11.0, fontweight="bold", color="#0F172A")
+
+    cards = [
+        ("P1 (Dec 2-3)", "Baselines ->\nDreaMS + FRNet\nPub 0.524\nPriv 0.382", "#F1F5F9", "#475569"),
+        ("P2 (Dec 4-5)", "FLARE + KEEP1\nSafe Residual\nS12b: 0.526\nPriv 0.382", "#EFF6FF", "#2563EB"),
+        ("P3 (Dec 5-6)", "FIORA Detour\nPub fell -> 0.503\nKilled FIORA +\nBuilt 5 Gates", "#FEF2F2", "#DC2626"),
+        ("P4 (Dec 6)", "Independent Peak\nS19-H1P + Fwd384\nS21 v2: 0.508\nPriv 0.403!", "#ECFDF5", "#059669"),
+        ("P5 (Dec 7-10)", "FORK A: 0.531\nS33b: 0.395\nV12/V14 built\n(Locked 0.370)", "#FEFCE8", "#CA8A04"),
+        ("P6 (Dec 12-13)", "S54 BioNP 37->25\n+S55/S56-v2\nT2: 0.525\nPriv 0.393!", "#F5F3FF", "#7C3AED"),
+        ("P7 (Dec 14)", "FORK B: Pure 0.532\n3P+L3A+L2+R2Sw\nP3: 0.537\nPriv 0.382", "#FFF7ED", "#EA580C"),
+    ]
+    w_c = 0.110
+    step = 0.141
+    xs_c = [0.018 + i * step for i in range(len(cards))]
+    for i, (title, body, fc, ec) in enumerate(cards):
+        x0 = xs_c[i]
+        box(ax_flow, x0, 0.34, w_c, 0.49, title, body, fc=fc, ec=ec, title_color=ec,
+            title_fs=8.5, body_fs=7.4, lw=1.6, pad=0.005, radius=0.014)
+        if i < len(cards) - 1:
+            arrow(ax_flow, x0 + w_c + 0.007, 0.585, xs_c[i + 1] - 0.007, 0.585, "#475569", lw=1.6)
+
+    # Bottom takeaway banners pointing to Fork A and Fork B
+    box(ax_flow, 0.14, 0.04, 0.36, 0.18,
+        "Key Turning Point #1 (Fork A: Dec 7)",
+        "Left independent S21 v2 (0.403 Priv) to chase Public 0.531/0.532 (-0.022 Priv cost)",
+        fc="#FEF2F2", ec="#DC2626", title_color="#991B1B", title_fs=8.4, body_fs=7.5, lw=1.3, pad=0.006)
+    box(ax_flow, 0.54, 0.04, 0.43, 0.18,
+        "Key Turning Point #2 (Fork B: Dec 14)",
+        "Retreated from S54 37->25 (0.393) to Pure-0.532 R1-only (0.382); P3 L3B=OFF beat P4/P2 (0.381)",
+        fc="#FFF7ED", ec="#EA580C", title_color="#9A3412", title_fs=8.4, body_fs=7.5, lw=1.3, pad=0.006)
+
+    arrow(ax_flow, xs_c[4] + w_c / 2, 0.33, 0.43, 0.23, "#DC2626", lw=1.4, ls="--")
+    arrow(ax_flow, xs_c[6] + w_c / 2, 0.33, 0.80, 0.23, "#EA580C", lw=1.4, ls="--")
+
+    plt.subplots_adjust(left=0.06, right=0.98, top=0.94, bottom=0.03)
+    fig.savefig(OUT / "fig5_our_exploration_roadmap.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
+    make_fig5()
     for p in sorted(OUT.glob("*.png")):
         print(f"GENERATED: {p.name} ({p.stat().st_size/1024:.1f} KB)")
